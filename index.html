@@ -49,7 +49,7 @@
       overflow-x: hidden;
     }
 
-    /* ================= ปุ่มเมนูย่อย 6 ปุ่มใต้ Header พร้อม Shimmer Sweep, เงาพาสเทล และกลีบดอกบัว ================= */
+    /* ================= ปุ่มเมนูย่อย 7 ปุ่มใต้ Header พร้อม Shimmer Sweep, เงาพาสเทล และกลีบดอกบัว ================= */
     .submenu-btn {
       position: relative;
       overflow: hidden;
@@ -650,11 +650,11 @@
 
       </div>
 
-      <!-- ================= แถบเมนูย่อย 6 ปุ่มใต้ Header ================= -->
+      <!-- ================= แถบเมนูย่อย 7 ปุ่มใต้ Header ================= -->
       <nav class="mt-5" aria-label="เมนูหลัก">
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 sm:gap-3">
           <button onclick="navigateTo('gallery')" data-nav="gallery"
-            class="submenu-btn group flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left text-slate-700 shadow-sm cursor-pointer">
+            class="submenu-btn group flex items-center gap-2.5 px-3 py-3 rounded-2xl text-left text-slate-700 shadow-sm cursor-pointer">
             <span class="btn-icon w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                 <rect x="3" y="5" width="18" height="14" rx="3" />
@@ -662,76 +662,89 @@
                 <path d="M21 16l-5-5-4 4-2-2-6 5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
-            <span class="text-xs sm:text-sm font-medium leading-snug pr-3">คลังภาพกิจกรรม</span>
+            <span class="text-xs sm:text-[13px] font-medium leading-snug pr-2">คลังภาพกิจกรรม</span>
             <svg class="lotus-badge absolute top-2 right-2 w-4 h-4 text-pink-400" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 3C14 7 15 10 12 16C9 10 10 7 12 3ZM12 16C15 13 18 10 19 6C16 7 14 10 12 16ZM12 16C9 13 6 10 5 6C8 7 10 10 12 16Z" />
             </svg>
           </button>
 
           <button onclick="navigateTo('calculator')" data-nav="calculator"
-            class="submenu-btn group flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left text-slate-700 shadow-sm cursor-pointer">
+            class="submenu-btn group flex items-center gap-2.5 px-3 py-3 rounded-2xl text-left text-slate-700 shadow-sm cursor-pointer">
             <span class="btn-icon w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                 <rect x="4" y="3" width="16" height="18" rx="3" />
                 <path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2" stroke-linecap="round" />
               </svg>
             </span>
-            <span class="text-xs sm:text-sm font-medium leading-snug pr-3">ระบบการทำงานฟรี</span>
+            <span class="text-xs sm:text-[13px] font-medium leading-snug pr-2">ระบบการทำงานฟรี</span>
             <svg class="lotus-badge absolute top-2 right-2 w-4 h-4 text-pink-400" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 3C14 7 15 10 12 16C9 10 10 7 12 3ZM12 16C15 13 18 10 19 6C16 7 14 10 12 16ZM12 16C9 13 6 10 5 6C8 7 10 10 12 16Z" />
             </svg>
           </button>
 
           <button onclick="navigateTo('forms')" data-nav="forms"
-            class="submenu-btn group flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left text-slate-700 shadow-sm cursor-pointer">
+            class="submenu-btn group flex items-center gap-2.5 px-3 py-3 rounded-2xl text-left text-slate-700 shadow-sm cursor-pointer">
             <span class="btn-icon w-9 h-9 rounded-xl bg-pink-50 text-pink-500 flex items-center justify-center shrink-0">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                 <path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z" stroke-linejoin="round" />
                 <path d="M14 3v5h5M12 11v6m0 0l-2.5-2.5M12 17l2.5-2.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
-            <span class="text-xs sm:text-sm font-medium leading-snug pr-3">ดาวน์โหลดแบบแสดงรายการ</span>
+            <span class="text-xs sm:text-[13px] font-medium leading-snug pr-2">ดาวน์โหลดแบบแสดงรายการ</span>
             <svg class="lotus-badge absolute top-2 right-2 w-4 h-4 text-pink-400" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 3C14 7 15 10 12 16C9 10 10 7 12 3ZM12 16C15 13 18 10 19 6C16 7 14 10 12 16ZM12 16C9 13 6 10 5 6C8 7 10 10 12 16Z" />
             </svg>
           </button>
 
           <button onclick="navigateTo('eservices')" data-nav="eservices"
-            class="submenu-btn group flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left text-slate-700 shadow-sm cursor-pointer">
+            class="submenu-btn group flex items-center gap-2.5 px-3 py-3 rounded-2xl text-left text-slate-700 shadow-sm cursor-pointer">
             <span class="btn-icon w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 010 18M12 3a14.5 14.5 0 000 18" stroke-linecap="round" />
               </svg>
             </span>
-            <span class="text-xs sm:text-sm font-medium leading-snug pr-3">บริการอิเล็กทรอนิกส์</span>
+            <span class="text-xs sm:text-[13px] font-medium leading-snug pr-2">บริการอิเล็กทรอนิกส์</span>
             <svg class="lotus-badge absolute top-2 right-2 w-4 h-4 text-pink-400" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 3C14 7 15 10 12 16C9 10 10 7 12 3ZM12 16C15 13 18 10 19 6C16 7 14 10 12 16ZM12 16C9 13 6 10 5 6C8 7 10 10 12 16Z" />
             </svg>
           </button>
 
           <button onclick="navigateTo('calendar')" data-nav="calendar"
-            class="submenu-btn group flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left text-slate-700 shadow-sm cursor-pointer">
+            class="submenu-btn group flex items-center gap-2.5 px-3 py-3 rounded-2xl text-left text-slate-700 shadow-sm cursor-pointer">
             <span class="btn-icon w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                 <rect x="3" y="5" width="18" height="16" rx="3" />
                 <path d="M8 3v4M16 3v4M3 10h18M8 14h2M14 14h2M8 18h2" stroke-linecap="round" />
               </svg>
             </span>
-            <span class="text-xs sm:text-sm font-medium leading-snug pr-3">ปฏิทินภาษีอากร</span>
+            <span class="text-xs sm:text-[13px] font-medium leading-snug pr-2">ปฏิทินภาษีอากร</span>
             <svg class="lotus-badge absolute top-2 right-2 w-4 h-4 text-pink-400" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 3C14 7 15 10 12 16C9 10 10 7 12 3ZM12 16C15 13 18 10 19 6C16 7 14 10 12 16ZM12 16C9 13 6 10 5 6C8 7 10 10 12 16Z" />
             </svg>
           </button>
 
           <button onclick="navigateTo('contact')" data-nav="contact"
-            class="submenu-btn group flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left text-slate-700 shadow-sm cursor-pointer">
+            class="submenu-btn group flex items-center gap-2.5 px-3 py-3 rounded-2xl text-left text-slate-700 shadow-sm cursor-pointer">
             <span class="btn-icon w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                 <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
-            <span class="text-xs sm:text-sm font-medium leading-snug pr-3">ติดต่อ</span>
+            <span class="text-xs sm:text-[13px] font-medium leading-snug pr-2">ติดต่อ</span>
+            <svg class="lotus-badge absolute top-2 right-2 w-4 h-4 text-pink-400" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3C14 7 15 10 12 16C9 10 10 7 12 3ZM12 16C15 13 18 10 19 6C16 7 14 10 12 16ZM12 16C9 13 6 10 5 6C8 7 10 10 12 16Z" />
+            </svg>
+          </button>
+
+          <button onclick="navigateTo('govlinks')" data-nav="govlinks"
+            class="submenu-btn group flex items-center gap-2.5 px-3 py-3 rounded-2xl text-left text-slate-700 shadow-sm cursor-pointer col-span-2 sm:col-span-1">
+            <span class="btn-icon w-9 h-9 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M3 21h18M4 10h16M6 10v11M10 10v11M14 10v11M18 10v11M12 3l9 7H3l9-7z" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="text-xs sm:text-[13px] font-medium leading-snug pr-2">รวมลิงค์หน่วยงานราชการ</span>
             <svg class="lotus-badge absolute top-2 right-2 w-4 h-4 text-pink-400" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 3C14 7 15 10 12 16C9 10 10 7 12 3ZM12 16C15 13 18 10 19 6C16 7 14 10 12 16ZM12 16C9 13 6 10 5 6C8 7 10 10 12 16Z" />
             </svg>
@@ -1751,7 +1764,7 @@
               </div>
               <div>
                 <h3 class="text-lg font-semibold text-slate-800 font-sans">วันและเวลาทำการ</h3>
-                <p class="text-slate-600 mt-1">วันจันทร์ – วันศุกร์ เวลา 08.30 – 16.30 น. (เว้นวันหยุดราชการ)</p>
+                <p class="text-slate-600 mt-1">วันจันทร์ – วันศุกร์ เวลา 08.30 – 16.30 น. <span class="font-medium text-emerald-700">(ไม่หยุดพักกลางวัน)</span> (เว้นวันหยุดราชการ)</p>
               </div>
               <div>
                 <h3 class="text-lg font-semibold text-slate-800 font-sans">ช่องทางโทรศัพท์</h3>
@@ -1912,6 +1925,68 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <!-- ================ หน้าย่อย 6: รวมลิงค์หน่วยงานราชการ (อำเภอบัวใหญ่ บัวลาย สีดา) ================ -->
+      <section id="view-govlinks" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-medium uppercase tracking-wider text-pink-500">Government Directory • Ministry of Finance &amp; Local Offices</span>
+            <h2 class="text-2xl font-semibold text-slate-800">รวมลิงค์หน่วยงานราชการ</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5 font-body">ศูนย์รวมเว็บไซต์หน่วยงานสังกัดกระทรวงการคลัง และหน่วยงานราชการในเขตพื้นที่อำเภอบัวใหญ่ อำเภอบัวลาย และอำเภอสีดา</p>
+          </div>
+          <button onclick="navigateTo('home')" class="px-4 py-2 rounded-full bg-white border border-sky-200 text-sky-700 text-sm font-medium hover:bg-sky-50 transition cursor-pointer">
+            &larr; กลับหน้าแรก
+          </button>
+        </div>
+
+        <!-- แถบตัวกรองพื้นที่และค้นหาหน่วยงาน -->
+        <div class="bg-white/92 backdrop-blur-md rounded-3xl p-4 sm:p-5 shadow-md shadow-sky-100/60 border border-sky-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="setGovDistrictFilter('all')" data-gov-filter="all"
+              class="gov-filter-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium bg-gradient-to-r from-sky-500 to-emerald-500 text-white shadow-xs transition cursor-pointer">
+              ทั้งหมด (<span id="govCountAll">0</span>)
+            </button>
+            <button type="button" onclick="setGovDistrictFilter('กระทรวงการคลัง')" data-gov-filter="กระทรวงการคลัง"
+              class="gov-filter-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/80 transition cursor-pointer">
+              กระทรวงการคลัง (<span id="govCountMof">0</span>)
+            </button>
+            <button type="button" onclick="setGovDistrictFilter('บัวใหญ่')" data-gov-filter="บัวใหญ่"
+              class="gov-filter-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200/80 transition cursor-pointer">
+              อ.บัวใหญ่ (<span id="govCountBuayai">0</span>)
+            </button>
+            <button type="button" onclick="setGovDistrictFilter('บัวลาย')" data-gov-filter="บัวลาย"
+              class="gov-filter-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80 transition cursor-pointer">
+              อ.บัวลาย (<span id="govCountBualai">0</span>)
+            </button>
+            <button type="button" onclick="setGovDistrictFilter('สีดา')" data-gov-filter="สีดา"
+              class="gov-filter-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200/80 transition cursor-pointer">
+              อ.สีดา (<span id="govCountSida">0</span>)
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2.5 w-full lg:w-auto">
+            <div class="relative flex-grow lg:w-64">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+              </svg>
+              <input id="govSearchInput" type="text" placeholder="ค้นหาชื่อหน่วยงาน / กรม..." oninput="renderGovLinks()"
+                class="w-full pl-9 pr-4 py-2 rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-sky-400 text-xs sm:text-sm outline-none" />
+            </div>
+            <button type="button" onclick="openAdminGovTab()" title="ผู้ดูแลระบบสามารถแก้ไข/เพิ่มลิงก์หน่วยงานได้ที่นี่"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white hover:bg-pink-50 border border-pink-200 text-pink-700 text-xs font-medium shrink-0 transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="hidden sm:inline">ปรับปรุงลิงก์</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ตารางการ์ดป้ายหน่วยงานราชการ (รูปแบบเล็ก กระชับ 4 คอลัมน์) -->
+        <div id="govLinksGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
       </section>
 
     </div>
@@ -2402,7 +2477,7 @@
               <span>กำลังเชื่อมต่อฐานข้อมูลออนไลน์...</span>
             </span>
           </div>
-          <p class="text-xs text-white/85">จัดการภาพกิจกรรม ข่าวประชาสัมพันธ์ น้องใบบัว ลิงก์ปุ่มต่างๆ และ Google Drive</p>
+          <p class="text-xs text-white/85">จัดการภาพกิจกรรม ข่าวประชาสัมพันธ์ หน่วยงานราชการ น้องใบบัว และลิงก์ปุ่มต่างๆ</p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button id="adminLogoutBtn" onclick="adminLogout()" class="hidden px-3 py-1.5 rounded-full bg-white/20 hover:bg-white/30 text-xs font-medium cursor-pointer">
@@ -2462,6 +2537,10 @@
           <button onclick="switchAdminTab('news')" data-admin-tab="news"
             class="admin-tab px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap cursor-pointer">
             ข่าวประชาสัมพันธ์
+          </button>
+          <button onclick="switchAdminTab('govlinks')" data-admin-tab="govlinks"
+            class="admin-tab px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap cursor-pointer">
+            หน่วยงานราชการ
           </button>
           <button onclick="switchAdminTab('widget')" data-admin-tab="widget"
             class="admin-tab px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap cursor-pointer">
@@ -2632,6 +2711,90 @@
             <div>
               <h4 class="font-semibold text-slate-800 mb-3 text-sm">รายการข่าวประชาสัมพันธ์ในฐานข้อมูล Firebase</h4>
               <div id="adminNewsList" class="space-y-2.5"></div>
+            </div>
+          </div>
+
+          <!-- แท็บจัดการลิงก์หน่วยงานราชการ (อำเภอบัวใหญ่ บัวลาย สีดา) -->
+          <div id="admin-tab-govlinks" class="hidden space-y-6">
+            <form id="govLinkForm" onsubmit="saveGovLink(event)" class="bg-pink-50/50 border border-pink-100 rounded-2xl p-4 sm:p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 id="govFormTitle" class="font-semibold text-pink-900">เพิ่ม / แก้ไขลิงก์หน่วยงานราชการ</h4>
+                  <p class="text-[11px] text-slate-500 font-body">แก้ไข URL เว็บไซต์ เปลี่ยนโลโก้ หรือเพิ่มหน่วยงานราชการในพื้นที่ อ.บัวใหญ่ อ.บัวลาย และ อ.สีดา</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="resetGovLinksToDefault()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 text-xs font-medium cursor-pointer">
+                    คืนค่าเริ่มต้นทั้งหมด
+                  </button>
+                  <button type="button" id="cancelGovEditBtn" onclick="resetGovLinkForm()" class="hidden text-xs text-slate-500 hover:text-slate-800 cursor-pointer">
+                    ยกเลิกการแก้ไข
+                  </button>
+                </div>
+              </div>
+              <input type="hidden" id="govId" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-medium text-slate-700 mb-1">ชื่อหน่วยงานราชการ / องค์กร *</label>
+                  <input id="govName" type="text" required placeholder="เช่น กรมสรรพสามิต หรือ เทศบาลเมืองบัวใหญ่"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-pink-400" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-700 mb-1">พื้นที่ / สังกัด *</label>
+                  <select id="govDistrict" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-pink-400">
+                    <option value="กระทรวงการคลัง">สังกัดกระทรวงการคลัง</option>
+                    <option value="บัวใหญ่">อำเภอบัวใหญ่</option>
+                    <option value="บัวลาย">อำเภอบัวลาย</option>
+                    <option value="สีดา">อำเภอสีดา</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div>
+                  <label class="block text-xs font-medium text-slate-700 mb-1">ประเภทหน่วยงาน (ไอคอนสำรอง)</label>
+                  <select id="govCategory" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-pink-400">
+                    <option value="finance">กระทรวงการคลัง / การเงิน</option>
+                    <option value="district">ที่ว่าการอำเภอ / ปกครอง</option>
+                    <option value="local">เทศบาล / อบต. (ท้องถิ่น)</option>
+                    <option value="hospital">โรงพยาบาล / สาธารณสุข</option>
+                    <option value="education">สำนักงานเขตพื้นที่การศึกษา / โรงเรียน</option>
+                    <option value="police">สถานีตำรวจภูธร</option>
+                    <option value="agriculture">เกษตร / สหกรณ์ / ปศุสัตว์</option>
+                    <option value="utility">ไฟฟ้า / ประปา / รัฐวิสาหกิจ</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-medium text-slate-700 mb-1">ลิงก์เว็บไซต์หน่วยงาน (URL) *</label>
+                  <input id="govUrl" type="url" required placeholder="https://..."
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-pink-400" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-medium text-slate-700 mb-1">ลิงก์โลโก้หน่วยงาน (เว้นว่างให้ระบบดึงโลโก้อัตโนมัติ)</label>
+                  <input id="govLogoUrl" type="text" placeholder="วาง URL รูปโลโก้ หรือ Google Drive (ถ้ามี)"
+                    onblur="normalizeDriveInput(this)"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-pink-400" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-700 mb-1">คำอธิบายสั้นๆ / ที่ตั้ง</label>
+                  <input id="govDesc" type="text" placeholder="เช่น องค์กรปกครองส่วนท้องถิ่นในเขต อ.บัวใหญ่"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-pink-400" />
+                </div>
+              </div>
+
+              <div class="flex justify-end">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-sm font-medium shadow-sm transition cursor-pointer">
+                  บันทึกลิงก์หน่วยงานราชการ
+                </button>
+              </div>
+            </form>
+
+            <div>
+              <h4 class="font-semibold text-slate-800 mb-3 text-sm">รายชื่อหน่วยงานราชการในระบบ (<span id="adminGovTotalCount">0</span> หน่วยงาน)</h4>
+              <div id="adminGovLinksList" class="space-y-2.5"></div>
             </div>
           </div>
 
@@ -2868,6 +3031,24 @@
                   <input id="cfgLinkStaffPortal" type="url" placeholder="วางลิงก์ระบบงานสำหรับเจ้าหน้าที่เมื่อพร้อมใช้งาน..."
                     class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-sky-400" />
                 </div>
+              </div>
+
+              <!-- ส่วนแก้ไขลิงก์เมนู "ดาวน์โหลดแบบแสดงรายการ" -->
+              <div class="pt-3 border-t border-sky-200/70 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h5 class="text-xs sm:text-sm font-semibold text-pink-800">แก้ไขลิงก์เมนู "ดาวน์โหลดแบบแสดงรายการ"</h5>
+                  <span class="text-[11px] text-slate-400 font-body">แก้ไข URL ดาวน์โหลดของแต่ละแบบฟอร์ม</span>
+                </div>
+                <div id="cfgTaxFormsLinksList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              </div>
+
+              <!-- ส่วนแก้ไขลิงก์เมนู "บริการอิเล็กทรอนิกส์" -->
+              <div class="pt-3 border-t border-sky-200/70 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h5 class="text-xs sm:text-sm font-semibold text-sky-900">แก้ไขลิงก์เมนู "บริการอิเล็กทรอนิกส์"</h5>
+                  <span class="text-[11px] text-slate-400 font-body">แก้ไข URL ระบบออนไลน์ของกรมสรรพากร</span>
+                </div>
+                <div id="cfgEServicesLinksList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
               </div>
 
               <div class="flex justify-end">
@@ -3139,23 +3320,7 @@
         imageUrl: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80",
         images: [
           "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80",
-          "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1400&q=80",
-          "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1400&q=80",
-          "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1400&q=80"
-        ],
-        isHighlight: true,
-        isSample: true
-      },
-      {
-        id: "sample-act-3",
-        title: "อบรมให้ความรู้ภาษีอากรสำหรับวิสาหกิจชุมชนและร้านค้าท้องถิ่น",
-        description: "เสริมสร้างความเข้าใจเรื่องสิทธิประโยชน์ทางภาษี การจัดทำบัญชีรับ-จ่ายอย่างง่าย และการใช้ระบบภาษีอิเล็กทรอนิกส์เพื่อความสะดวกและโปร่งใส",
-        date: "2026-10-28",
-        imageUrl: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80",
-        images: [
-          "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80",
-          "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=80",
-          "https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1400&q=80"
+          "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1400&q=80"
         ],
         isHighlight: true,
         isSample: true
@@ -3165,32 +3330,406 @@
     const DEFAULT_NEWS = [
       {
         id: "sample-news-1",
-        category: "ประชาสัมพันธ์",
-        title: "ประชาสัมพันธ์การยื่นแบบแสดงรายการภาษีผ่านระบบ e-Filing สะดวก รวดเร็ว ตลอด 24 ชั่วโมง",
-        content: "สำนักงานสรรพากรพื้นที่สาขาบัวใหญ่ ขอเชิญชวนผู้เสียภาษีเงินได้บุคคลธรรมดาและผู้ประกอบการในพื้นที่ ใช้บริการยื่นแบบแสดงรายการและชำระภาษีผ่านระบบอินเทอร์เน็ต (e-Filing) ที่เว็บไซต์ efiling.rd.go.th เพื่อความสะดวก รวดเร็ว ปลอดภัย และได้รับสิทธิ์ขยายเวลาการยื่นแบบตามประกาศกรมสรรพากร\n\nหากมีข้อสงสัยสามารถสอบถามได้ที่เคาน์เตอร์บริการ สำนักงานสรรพากรพื้นที่สาขาบัวใหญ่ ในวันและเวลาราชการ หรือพูดคุยสอบถามเบื้องต้นกับ 'น้องใบบัว' ได้ตลอดเวลาค่ะ",
-        date: "2026-11-22",
-        imageUrl: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80",
+        title: "ประชาสัมพันธ์กำหนดเวลายื่นแบบแสดงรายการภาษีเงินได้บุคคลธรรมดา (ภ.ง.ด.90 / ภ.ง.ด.91)",
+        category: "แจ้งเตือนภาษี",
+        date: "2026-11-15",
+        imageUrl: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80",
+        content: "สำนักงานสรรพากรพื้นที่สาขาบัวใหญ่ ขอเชิญชวนผู้มีเงินได้ยื่นแบบแสดงรายการภาษีเงินได้บุคคลธรรมดาประจำปีผ่านระบบ e-Filing ได้ที่เว็บไซต์ efiling.rd.go.th เพื่อความสะดวก รวดเร็ว และรับเงินคืนภาษีผ่านพร้อมเพย์ได้อย่างรวดเร็ว\n\nหากมีข้อสงสัยสามารถติดต่อสอบถามได้ที่สำนักงานสรรพากรพื้นที่สาขาบัวใหญ่ โทร. 044-461782 ในวันและเวลาราชการ",
         isSample: true
       },
       {
         id: "sample-news-2",
-        category: "แจ้งเตือนภาษี",
-        title: "แจ้งเตือนกำหนดการยื่นแบบ ภ.พ.30 และ ภ.ง.ด.1, 3, 53 ประจำเดือน",
-        content: "ขอให้ผู้ประกอบการจดทะเบียนภาษีมูลค่าเพิ่มและผู้มีหน้าที่หักภาษี ณ ที่จ่าย ดำเนินการยื่นแบบแสดงรายการภายในกำหนดเวลา:\n- ภ.ง.ด.1, 3, 53 ยื่นกระดาษภายในวันที่ 7 / ยื่น e-Filing ภายในวันที่ 15 ของเดือนถัดไป\n- ภ.พ.30 ยื่นกระดาษภายในวันที่ 15 / ยื่น e-Filing ภายในวันที่ 23 ของเดือนถัดไป\n\nเพื่อหลีกเลี่ยงเบี้ยปรับและเงินเพิ่มตามกฎหมาย",
-        date: "2026-11-14",
-        imageUrl: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80",
+        title: "ยกระดับบริการด้วยระบบบริจาคอิเล็กทรอนิกส์ (e-Donation) ไม่ต้องเก็บใบอนุโมทนาบัตร",
+        category: "ประชาสัมพันธ์",
+        date: "2026-11-08",
+        imageUrl: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=80",
+        content: "ผู้บริจาคเงินให้แก่สถานศึกษา โรงพยาบาลของรัฐ และศาสนสถานผ่านระบบ e-Donation สามารถตรวจสอบข้อมูลการบริจาคและใช้สิทธิลดหย่อนภาษีได้อัตโนมัติโดยไม่ต้องยื่นเอกสารหลักฐานเพิ่มเติม",
         isSample: true
       },
       {
         id: "sample-news-3",
-        category: "ประกาศสำคัญ",
-        title: "ระวังมิจฉาชีพแอบอ้างเป็นเจ้าหน้าที่กรมสรรพากรส่งลิงก์ปลอม",
-        content: "สำนักงานสรรพากรพื้นที่สาขาบัวใหญ่ ขอเตือนประชาชนโปรดอย่าหลงเชื่อข้อความ SMS หรือไลน์ที่แอบอ้างว่าเป็นเจ้าหน้าที่สรรพากรให้กดลิงก์เพื่อตรวจสอบข้อมูลหรือคืนภาษี\n\nกรมสรรพากรไม่มีนโยบายส่งลิงก์ให้ดาวน์โหลดแอปพลิเคชันหรือขอรหัสผ่านทางโทรศัพท์ หากพบเหตุน่าสงสัยกรุณาติดต่อสำนักงานฯ โดยตรง หรือโทรสายด่วน 1161",
-        date: "2026-11-05",
-        imageUrl: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80",
+        title: "บริการให้คำปรึกษาการจดทะเบียนภาษีมูลค่าเพิ่ม (VAT) สำหรับผู้ประกอบการรายใหม่",
+        category: "ข่าวกิจกรรม",
+        date: "2026-11-01",
+        imageUrl: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=80",
+        content: "ผู้ประกอบการที่มีรายรับจากการขายสินค้าหรือให้บริการเกิน 1.8 ล้านบาทต่อปี ต้องยื่นคำขอจดทะเบียนภาษีมูลค่าเพิ่ม (ภ.พ.01) ภายใน 30 วันนับแต่วันที่มีรายรับเกินเกณฑ์ สามารถยื่นคำขอออนไลน์หรือขอรับคำแนะนำได้ที่สาขาบัวใหญ่",
         isSample: true
       }
     ];
+
+    // รายการเริ่มต้นหน่วยงานในสังกัดกระทรวงการคลัง และหน่วยงานราชการในเขตพื้นที่ อ.บัวใหญ่ อ.บัวลาย และ อ.สีดา
+    const DEFAULT_GOV_LINKS = [
+      // กระทรวงการคลังและกรมในสังกัด
+      {
+        id: "gov-mof-1",
+        name: "กระทรวงการคลัง",
+        district: "กระทรวงการคลัง",
+        category: "finance",
+        url: "https://www.mof.go.th",
+        logoUrl: "",
+        desc: "Ministry of Finance"
+      },
+      {
+        id: "gov-mof-2",
+        name: "กรมสรรพากร",
+        district: "กระทรวงการคลัง",
+        category: "finance",
+        url: "https://www.rd.go.th",
+        logoUrl: "",
+        desc: "The Revenue Department"
+      },
+      {
+        id: "gov-mof-3",
+        name: "กรมสรรพสามิต",
+        district: "กระทรวงการคลัง",
+        category: "finance",
+        url: "https://www.excise.go.th",
+        logoUrl: "",
+        desc: "The Excise Department"
+      },
+      {
+        id: "gov-mof-4",
+        name: "กรมศุลกากร",
+        district: "กระทรวงการคลัง",
+        category: "finance",
+        url: "https://www.customs.go.th",
+        logoUrl: "",
+        desc: "The Customs Department"
+      },
+      {
+        id: "gov-mof-5",
+        name: "กรมธนารักษ์",
+        district: "กระทรวงการคลัง",
+        category: "finance",
+        url: "https://www.treasury.go.th",
+        logoUrl: "",
+        desc: "The Treasury Department"
+      },
+      {
+        id: "gov-mof-6",
+        name: "กรมบัญชีกลาง",
+        district: "กระทรวงการคลัง",
+        category: "finance",
+        url: "https://www.cgd.go.th",
+        logoUrl: "",
+        desc: "The Comptroller General's Department"
+      },
+      // อำเภอบัวใหญ่
+      {
+        id: "gov-by-1",
+        name: "ที่ว่าการอำเภอบัวใหญ่ (กรมการปกครอง)",
+        district: "บัวใหญ่",
+        category: "district",
+        url: "https://www.dopa.go.th",
+        logoUrl: "",
+        desc: "ศูนย์กลางการบริหารราชการส่วนภูมิภาค งานทะเบียนราษฎร และศูนย์ดำรงธรรมอำเภอบัวใหญ่"
+      },
+      {
+        id: "gov-by-2",
+        name: "เทศบาลเมืองบัวใหญ่",
+        district: "บัวใหญ่",
+        category: "local",
+        url: "https://www.buayaimuni.go.th",
+        logoUrl: "",
+        desc: "องค์กรปกครองส่วนท้องถิ่นในเขตเทศบาลเมืองบัวใหญ่ อำเภอบัวใหญ่ จังหวัดนครราชสีมา"
+      },
+      {
+        id: "gov-by-3",
+        name: "โรงพยาบาลบัวใหญ่",
+        district: "บัวใหญ่",
+        category: "hospital",
+        url: "https://www.buayaihospital.go.th",
+        logoUrl: "",
+        desc: "โรงพยาบาลทั่วไปประจำอำเภอบัวใหญ่ สำนักงานสาธารณสุขจังหวัดนครราชสีมา"
+      },
+      {
+        id: "gov-by-4",
+        name: "สำนักงานเขตพื้นที่การศึกษาประถมศึกษานครราชสีมา เขต 6 (สพป.นม.6)",
+        district: "บัวใหญ่",
+        category: "education",
+        url: "https://www.nma6.go.th",
+        logoUrl: "",
+        desc: "กำกับดูแลสถานศึกษาขั้นพื้นฐานในพื้นที่อำเภอบัวใหญ่ บัวลาย สีดา และอำเภอใกล้เคียง"
+      },
+      {
+        id: "gov-by-5",
+        name: "สถานีตำรวจภูธรบัวใหญ่",
+        district: "บัวใหญ่",
+        category: "police",
+        url: "https://buayai.nakhonratchasima.police.go.th",
+        logoUrl: "",
+        desc: "บริการแจ้งความ รักษาความสงบเรียบร้อย และอำนวยความสะดวกด้านการจราจรในเขต อ.บัวใหญ่"
+      },
+      {
+        id: "gov-by-6",
+        name: "องค์การบริหารส่วนตำบลบัวใหญ่",
+        district: "บัวใหญ่",
+        category: "local",
+        url: "https://www.buayaisao.go.th",
+        logoUrl: "",
+        desc: "บริการสาธารณะและพัฒนาท้องถิ่นในเขตตำบลบัวใหญ่ อำเภอบัวใหญ่"
+      },
+      {
+        id: "gov-by-7",
+        name: "องค์การบริหารส่วนตำบลกุดจอก",
+        district: "บัวใหญ่",
+        category: "local",
+        url: "https://www.kudjok.go.th",
+        logoUrl: "",
+        desc: "องค์กรปกครองส่วนท้องถิ่น ตำบลกุดจอก อำเภอบัวใหญ่ จังหวัดนครราชสีมา"
+      },
+      {
+        id: "gov-by-8",
+        name: "องค์การบริหารส่วนตำบลด่านช้าง",
+        district: "บัวใหญ่",
+        category: "local",
+        url: "https://www.danchangkorat.go.th",
+        logoUrl: "",
+        desc: "องค์กรปกครองส่วนท้องถิ่น ตำบลด่านช้าง อำเภอบัวใหญ่ จังหวัดนครราชสีมา"
+      },
+      {
+        id: "gov-by-9",
+        name: "องค์การบริหารส่วนตำบลเสมาใหญ่",
+        district: "บัวใหญ่",
+        category: "local",
+        url: "https://www.semayai.go.th",
+        logoUrl: "",
+        desc: "องค์กรปกครองส่วนท้องถิ่น ตำบลเสมาใหญ่ อำเภอบัวใหญ่ จังหวัดนครราชสีมา"
+      },
+      {
+        id: "gov-by-10",
+        name: "องค์การบริหารส่วนตำบลหนองบัวสะอาด",
+        district: "บัวใหญ่",
+        category: "local",
+        url: "https://www.nongbuasaard.go.th",
+        logoUrl: "",
+        desc: "องค์กรปกครองส่วนท้องถิ่น ตำบลหนองบัวสะอาด อำเภอบัวใหญ่ จังหวัดนครราชสีมา"
+      },
+      {
+        id: "gov-by-11",
+        name: "องค์การบริหารส่วนตำบลห้วยยาง",
+        district: "บัวใหญ่",
+        category: "local",
+        url: "https://www.huaiyang-by.go.th",
+        logoUrl: "",
+        desc: "องค์กรปกครองส่วนท้องถิ่น ตำบลห้วยยาง อำเภอบัวใหญ่ จังหวัดนครราชสีมา"
+      },
+      {
+        id: "gov-by-12",
+        name: "องค์การบริหารส่วนตำบลขุนทอง",
+        district: "บัวใหญ่",
+        category: "local",
+        url: "https://www.khunthong.go.th",
+        logoUrl: "",
+        desc: "องค์กรปกครองส่วนท้องถิ่น ตำบลขุนทอง อำเภอบัวใหญ่ จังหวัดนครราชสีมา"
+      },
+      {
+        id: "gov-by-13",
+        name: "องค์การบริหารส่วนตำบลโคกกระเบื้อง",
+        district: "บัวใหญ่",
+        category: "local",
+        url: "https://www.khokkrabueang.go.th",
+        logoUrl: "",
+        desc: "องค์กรปกครองส่วนท้องถิ่น ตำบลโคกกระเบื้อง อำเภอบัวใหญ่ จังหวัดนครราชสีมา"
+      },
+      {
+        id: "gov-by-14",
+        name: "องค์การบริหารส่วนตำบลหนองแจ้งใหญ่",
+        district: "บัวใหญ่",
+        category: "local",
+        url: "https://www.nongjaengyai.go.th",
+        logoUrl: "",
+        desc: "องค์กรปกครองส่วนท้องถิ่น ตำบลหนองแจ้งใหญ่ อำเภอบัวใหญ่ จังหวัดนครราชสีมา"
+      },
+      // อำเภอบัวลาย
+      {
+        id: "gov-bl-1",
+        name: "ที่ว่าการอำเภอบัวลาย (กรมการปกครอง)",
+        district: "บัวลาย",
+        category: "district",
+        url: "https://www.dopa.go.th",
+        logoUrl: "",
+        desc: "ศูนย์บริหารราชการส่วนภูมิภาค งานทะเบียนราษฎร และศูนย์ดำรงธรรมอำเภอบัวลาย"
+      },
+      {
+        id: "gov-bl-2",
+        name: "เทศบาลตำบลหนองบัวลาย",
+        district: "บัวลาย",
+        category: "local",
+        url: "https://www.nongbualai.go.th",
+        logoUrl: "",
+        desc: "องค์กรปกครองส่วนท้องถิ่นในเขตเทศบาลตำบลหนองบัวลาย อำเภอบัวลาย จังหวัดนครราชสีมา"
+      },
+      {
+        id: "gov-bl-3",
+        name: "โรงพยาบาลบัวลาย",
+        district: "บัวลาย",
+        category: "hospital",
+        url: "https://www.bualaihospital.go.th",
+        logoUrl: "",
+        desc: "โรงพยาบาลชุมชนประจำอำเภอบัวลาย สำนักงานสาธารณสุขจังหวัดนครราชสีมา"
+      },
+      {
+        id: "gov-bl-4",
+        name: "องค์การบริหารส่วนตำบลบัวลาย",
+        district: "บัวลาย",
+        category: "local",
+        url: "https://www.bualai.go.th",
+        logoUrl: "",
+        desc: "องค์กรปกครองส่วนท้องถิ่น ตำบลบัวลาย อำเภอบัวลาย จังหวัดนครราชสีมา"
+      },
+      {
+        id: "gov-bl-5",
+        name: "องค์การบริหารส่วนตำบลเมืองพะไล",
+        district: "บัวลาย",
+        category: "local",
+        url: "https://www.muangphalai.go.th",
+        logoUrl: "",
+        desc: "องค์กรปกครองส่วนท้องถิ่น ตำบลเมืองพะไล อำเภอบัวลาย จังหวัดนครราชสีมา"
+      },
+      {
+        id: "gov-bl-6",
+        name: "องค์การบริหารส่วนตำบลโนนจาน",
+        district: "บัวลาย",
+        category: "local",
+        url: "https://www.nonjan.go.th",
+        logoUrl: "",
+        desc: "องค์กรปกครองส่วนท้องถิ่น ตำบลโนนจาน อำเภอบัวลาย จังหวัดนครราชสีมา"
+      },
+      {
+        id: "gov-bl-7",
+        name: "องค์การบริหารส่วนตำบลหนองหว้า",
+        district: "บัวลาย",
+        category: "local",
+        url: "https://www.nongwa-bl.go.th",
+        logoUrl: "",
+        desc: "องค์กรปกครองส่วนท้องถิ่น ตำบลหนองหว้า อำเภอบัวลาย จังหวัดนครราชสีมา"
+      },
+      // อำเภอสีดา
+      {
+        id: "gov-sd-1",
+        name: "ที่ว่าการอำเภอสีดา (กรมการปกครอง)",
+        district: "สีดา",
+        category: "district",
+        url: "https://www.dopa.go.th",
+        logoUrl: "",
+        desc: "ศูนย์บริหารราชการส่วนภูมิภาค งานทะเบียนราษฎร และศูนย์ดำรงธรรมอำเภอสีดา"
+      },
+      {
+        id: "gov-sd-2",
+        name: "เทศบาลตำบลสีดา",
+        district: "สีดา",
+        category: "local",
+        url: "https://www.sidacity.go.th",
+        logoUrl: "",
+        desc: "องค์กรปกครองส่วนท้องถิ่นในเขตเทศบาลตำบลสีดา อำเภอสีดา จังหวัดนครราชสีมา"
+      },
+      {
+        id: "gov-sd-3",
+        name: "โรงพยาบาลสีดา",
+        district: "สีดา",
+        category: "hospital",
+        url: "https://www.sidahospital.go.th",
+        logoUrl: "",
+        desc: "โรงพยาบาลชุมชนประจำอำเภอสีดา สำนักงานสาธารณสุขจังหวัดนครราชสีมา"
+      },
+      {
+        id: "gov-sd-4",
+        name: "องค์การบริหารส่วนตำบลสีดา",
+        district: "สีดา",
+        category: "local",
+        url: "https://www.sida-sao.go.th",
+        logoUrl: "",
+        desc: "องค์กรปกครองส่วนท้องถิ่น ตำบลสีดา อำเภอสีดา จังหวัดนครราชสีมา"
+      },
+      {
+        id: "gov-sd-5",
+        name: "องค์การบริหารส่วนตำบลโพนทอง",
+        district: "สีดา",
+        category: "local",
+        url: "https://www.phonthong-sida.go.th",
+        logoUrl: "",
+        desc: "องค์กรปกครองส่วนท้องถิ่น ตำบลโพนทอง อำเภอสีดา จังหวัดนครราชสีมา"
+      },
+      {
+        id: "gov-sd-6",
+        name: "องค์การบริหารส่วนตำบลโนนประดู่",
+        district: "สีดา",
+        category: "local",
+        url: "https://www.nonpradoo.go.th",
+        logoUrl: "",
+        desc: "องค์กรปกครองส่วนท้องถิ่น ตำบลโนนประดู่ อำเภอสีดา จังหวัดนครราชสีมา"
+      },
+      {
+        id: "gov-sd-7",
+        name: "องค์การบริหารส่วนตำบลสามเมือง",
+        district: "สีดา",
+        category: "local",
+        url: "https://www.sammuang.go.th",
+        logoUrl: "",
+        desc: "องค์กรปกครองส่วนท้องถิ่น ตำบลสามเมือง อำเภอสีดา จังหวัดนครราชสีมา"
+      },
+      {
+        id: "gov-sd-8",
+        name: "องค์การบริหารส่วนตำบลหนองตาดใหญ่",
+        district: "สีดา",
+        category: "local",
+        url: "https://www.nongtadyai.go.th",
+        logoUrl: "",
+        desc: "องค์กรปกครองส่วนท้องถิ่น ตำบลหนองตาดใหญ่ อำเภอสีดา จังหวัดนครราชสีมา"
+      }
+    ];
+
+    const GOV_CATEGORY_ICONS = {
+      finance: {
+        label: "กระทรวงการคลัง",
+        badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
+        iconWrap: "bg-gradient-to-br from-amber-500 to-yellow-600 text-white",
+        svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 21h18M4 10h16M6 10v11M10 10v11M14 10v11M18 10v11M12 3l9 7H3l9-7z" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      },
+      district: {
+        label: "ที่ว่าการอำเภอ / ปกครอง",
+        badgeClass: "bg-sky-50 text-sky-700 border-sky-100",
+        iconWrap: "bg-gradient-to-br from-sky-500 to-blue-600 text-white",
+        svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 21h18M4 10h16M6 10v11M10 10v11M14 10v11M18 10v11M12 3l9 7H3l9-7z" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      },
+      local: {
+        label: "องค์กรปกครองส่วนท้องถิ่น",
+        badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-100",
+        iconWrap: "bg-gradient-to-br from-emerald-500 to-teal-600 text-white",
+        svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5M9 11h1M14 11h1" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      },
+      hospital: {
+        label: "โรงพยาบาล / สาธารณสุข",
+        badgeClass: "bg-rose-50 text-rose-700 border-rose-100",
+        iconWrap: "bg-gradient-to-br from-rose-500 to-pink-500 text-white",
+        svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 8v8M8 12h8" stroke-linecap="round"/></svg>`
+      },
+      education: {
+        label: "การศึกษา / สถานศึกษา",
+        badgeClass: "bg-violet-50 text-violet-700 border-violet-100",
+        iconWrap: "bg-gradient-to-br from-violet-500 to-purple-600 text-white",
+        svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 10L12 5 2 10l10 5 10-5z" stroke-linejoin="round"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" stroke-linecap="round"/></svg>`
+      },
+      police: {
+        label: "สถานีตำรวจภูธร",
+        badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-100",
+        iconWrap: "bg-gradient-to-br from-indigo-600 to-slate-700 text-white",
+        svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z" stroke-linejoin="round"/><path d="M9.5 12l1.8 1.8 3.4-3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      },
+      agriculture: {
+        label: "เกษตร / สหกรณ์",
+        badgeClass: "bg-lime-50 text-lime-700 border-lime-100",
+        iconWrap: "bg-gradient-to-br from-lime-500 to-emerald-600 text-white",
+        svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20V10M12 14c-4 0-7-2.5-7-6 3.5 0 6 2 7 6zM12 11c4 0 7-2.5 7-6-3.5 0-6 2-7 6z" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      },
+      utility: {
+        label: "รัฐวิสาหกิจ / สาธารณูปโภค",
+        badgeClass: "bg-amber-50 text-amber-700 border-amber-100",
+        iconWrap: "bg-gradient-to-br from-amber-500 to-orange-500 text-white",
+        svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      }
+    };
 
     const DEFAULT_SETTINGS = {
       widgetEnabled: true,
@@ -3211,6 +3750,8 @@
       googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=สำนักงานสรรพากรพื้นที่สาขาบัวใหญ่+จังหวัดนครราชสีมา",
       feedbackUrl: "",
       staffPortalUrl: "",
+      taxFormUrls: {},
+      eServiceUrls: {},
       driveScriptUrl: "",
       geminiApiKey: "",
       geminiModel: "gemini-3-flash-preview",
@@ -3218,6 +3759,7 @@
       adminPasscodeHash: "",
       activitiesInitialized: false,
       newsInitialized: false,
+      govLinksInitialized: false,
       lastSyncedAt: 0
     };
 
@@ -3349,8 +3891,11 @@
       loginLockUntil: 0,
       hasFirestoreActivities: false,
       hasFirestoreNews: false,
+      hasFirestoreGovLinks: false,
       activities: [...DEFAULT_ACTIVITIES],
       news: [...DEFAULT_NEWS],
+      govLinks: [...DEFAULT_GOV_LINKS],
+      govDistrictFilter: "all",
       settings: { ...DEFAULT_SETTINGS },
       draftMascotPreset: "chibi",
       draftActivityImages: [],
@@ -3490,7 +4035,7 @@
         }
         if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500";
         if (title) title.textContent = "เชื่อมต่อฐานข้อมูลออนไลน์ Firebase สำเร็จ";
-        if (desc) desc.textContent = "ข้อมูลกิจกรรม ข่าวประชาสัมพันธ์ และการตั้งค่าเว็บไซต์ถูกซิงก์บน Cloud Firestore อัตโนมัติ";
+        if (desc) desc.textContent = "ข้อมูลกิจกรรม ข่าวประชาสัมพันธ์ หน่วยงานราชการ และการตั้งค่าเว็บไซต์ถูกซิงก์บน Cloud Firestore อัตโนมัติ";
         if (meta) meta.textContent = syncTime ? `บันทึกล่าสุด ${syncTime}` : "ซิงก์ออนไลน์พร้อมใช้งาน";
       } else {
         if (badge) {
@@ -3633,6 +4178,20 @@
         renderNews();
         if (state.isAdmin) renderAdminNews(state.news);
       }, (err) => console.warn("News snapshot:", err?.code || err?.message)));
+
+      const govDocRef = doc(state.db, "artifacts", state.appId, "public", "data", "by_mod_data", "rdbuayai_govlinks");
+      state.unsubscribers.push(onSnapshot(govDocRef, (snap) => {
+        const parsed = parseByModDoc(snap, null);
+        const docs = Array.isArray(parsed) ? parsed : [];
+        if (docs.length > 0 || state.settings.govLinksInitialized) {
+          state.hasFirestoreGovLinks = true;
+          state.govLinks = docs;
+        } else {
+          state.govLinks = [...DEFAULT_GOV_LINKS];
+        }
+        renderGovLinks();
+        if (state.isAdmin) renderAdminGovLinks(state.govLinks);
+      }, (err) => console.warn("GovLinks snapshot:", err?.code || err?.message)));
 
       const statsRef = doc(state.db, "artifacts", state.appId, "public", "data", "by_mod_data", "rdbuayai_stats");
       state.unsubscribers.push(onSnapshot(statsRef, (snap) => {
@@ -3904,7 +4463,7 @@
 
     // ================= 7. ระบบสลับหน้า (Navigation) =================
     window.navigateTo = (viewName) => {
-      const views = ["home", "gallery", "studio", "calculator", "forms", "eservices", "calendar", "contact"];
+      const views = ["home", "gallery", "studio", "calculator", "forms", "eservices", "calendar", "contact", "govlinks"];
       views.forEach((v) => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.classList.toggle("hidden", v !== viewName);
@@ -3920,8 +4479,317 @@
         loadRdTaxCalendar(false);
       }
 
+      if (viewName === "govlinks") {
+        renderGovLinks();
+      }
+
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
+
+    // ================= 7.5 ระบบรวมลิงค์หน่วยงานราชการ (อำเภอบัวใหญ่ บัวลาย สีดา) =================
+    function resolveGovLogoCandidate(item) {
+      const customLogo = convertGoogleDriveUrl(item.logoUrl || "");
+      if (customLogo) return customLogo;
+      const safeSite = sanitizeUrl(item.url || "", "", false);
+      if (!safeSite) return "";
+      try {
+        const u = new URL(safeSite);
+        return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(u.hostname)}&sz=128`;
+      } catch (_) {
+        return "";
+      }
+    }
+
+    window.setGovDistrictFilter = (district) => {
+      state.govDistrictFilter = district || "all";
+      document.querySelectorAll(".gov-filter-btn").forEach((btn) => {
+        const key = btn.getAttribute("data-gov-filter");
+        const isActive = key === state.govDistrictFilter;
+        if (isActive) {
+          btn.className = "gov-filter-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium bg-gradient-to-r from-sky-500 to-emerald-500 text-white shadow-xs transition cursor-pointer";
+        } else if (key === "กระทรวงการคลัง") {
+          btn.className = "gov-filter-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/80 transition cursor-pointer";
+        } else if (key === "บัวใหญ่") {
+          btn.className = "gov-filter-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200/80 transition cursor-pointer";
+        } else if (key === "บัวลาย") {
+          btn.className = "gov-filter-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80 transition cursor-pointer";
+        } else if (key === "สีดา") {
+          btn.className = "gov-filter-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200/80 transition cursor-pointer";
+        } else {
+          btn.className = "gov-filter-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer";
+        }
+      });
+      renderGovLinks();
+    };
+
+    function renderGovLinks() {
+      const grid = document.getElementById("govLinksGrid");
+      const allList = Array.isArray(state.govLinks) ? state.govLinks : [];
+
+      const countAll = document.getElementById("govCountAll");
+      const countMof = document.getElementById("govCountMof");
+      const countBy = document.getElementById("govCountBuayai");
+      const countBl = document.getElementById("govCountBualai");
+      const countSd = document.getElementById("govCountSida");
+      if (countAll) countAll.textContent = String(allList.length);
+      if (countMof) countMof.textContent = String(allList.filter((g) => g.district === "กระทรวงการคลัง").length);
+      if (countBy) countBy.textContent = String(allList.filter((g) => g.district === "บัวใหญ่").length);
+      if (countBl) countBl.textContent = String(allList.filter((g) => g.district === "บัวลาย").length);
+      if (countSd) countSd.textContent = String(allList.filter((g) => g.district === "สีดา").length);
+
+      if (!grid) return;
+
+      const keyword = (document.getElementById("govSearchInput")?.value || "").trim().toLowerCase();
+      const filtered = allList.filter((item) => {
+        const matchDistrict = state.govDistrictFilter === "all" || item.district === state.govDistrictFilter;
+        if (!matchDistrict) return false;
+        if (!keyword) return true;
+        return (
+          (item.name || "").toLowerCase().includes(keyword) ||
+          (item.district || "").toLowerCase().includes(keyword) ||
+          (item.desc || "").toLowerCase().includes(keyword)
+        );
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 bg-white/85 rounded-2xl border border-sky-100 text-sm">ไม่พบหน่วยงานราชการที่ตรงกับคำค้นหา</div>`;
+        return;
+      }
+
+      const districtPillStyles = {
+        "กระทรวงการคลัง": "bg-amber-50 text-amber-800 border-amber-200/90",
+        "บัวใหญ่": "bg-sky-50 text-sky-700 border-sky-200/80",
+        "บัวลาย": "bg-emerald-50 text-emerald-700 border-emerald-200/80",
+        "สีดา": "bg-pink-50 text-pink-700 border-pink-200/80"
+      };
+
+      grid.innerHTML = filtered.map((item) => {
+        const catMeta = GOV_CATEGORY_ICONS[item.category] || GOV_CATEGORY_ICONS.local;
+        const dStyle = districtPillStyles[item.district] || "bg-slate-50 text-slate-700 border-slate-200";
+        const safeUrl = sanitizeUrl(item.url || "", "", false);
+        const logoSrc = resolveGovLogoCandidate(item);
+        const areaBadge = item.district === "กระทรวงการคลัง"
+          ? "กค."
+          : `อ.${item.district || "บัวใหญ่"}`;
+        const displayHost = (() => {
+          try {
+            return safeUrl ? new URL(safeUrl).hostname.replace(/^www\./, "") : "รอเพิ่มลิงก์";
+          } catch (_) {
+            return safeUrl || "รอเพิ่มลิงก์";
+          }
+        })();
+
+        return `
+          <a href="${escapeHtml(safeUrl || "#")}"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="${escapeHtml(item.name)}${item.desc ? " - " + item.desc : ""}"
+            onclick="${safeUrl ? "" : "event.preventDefault(); showToast('ยังไม่ได้ระบุเว็บไซต์ของหน่วยงานนี้ สามารถกดปุ่มปรับปรุงลิงก์เพื่อเพิ่ม URL ได้ค่ะ');"}"
+            class="group bg-white/95 backdrop-blur-sm rounded-2xl p-3 shadow-xs shadow-sky-100/60 border border-slate-100 hover:border-pink-300 hover:-translate-y-0.5 hover:shadow-md transition duration-200 flex items-center gap-3 min-w-0">
+            <div class="relative w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0 overflow-hidden group-hover:scale-105 transition">
+              ${logoSrc ? `
+                <img src="${escapeHtml(logoSrc)}" alt="${escapeHtml(item.name)}"
+                  onload="if(this.naturalWidth <= 16 && !this.dataset.custom){ this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); }"
+                  data-custom="${item.logoUrl ? "1" : ""}"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                  class="w-7 h-7 object-contain" />
+                <span class="hidden w-full h-full flex items-center justify-center ${catMeta.iconWrap}">
+                  ${catMeta.svg}
+                </span>
+              ` : `
+                <span class="w-full h-full flex items-center justify-center ${catMeta.iconWrap}">
+                  ${catMeta.svg}
+                </span>
+              `}
+            </div>
+
+            <div class="flex-grow min-w-0">
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <span class="px-2 py-0.2 rounded-md text-[10px] font-semibold border shrink-0 leading-4 ${dStyle}">
+                  ${escapeHtml(areaBadge)}
+                </span>
+                <span class="text-[10px] text-slate-400 group-hover:text-sky-600 truncate font-body">
+                  ${escapeHtml(displayHost)}
+                </span>
+              </div>
+              <h3 class="text-xs sm:text-[13px] font-semibold text-slate-800 group-hover:text-sky-700 transition truncate leading-snug">
+                ${escapeHtml(item.name)}
+              </h3>
+            </div>
+
+            <span class="text-xs font-semibold text-slate-300 group-hover:text-pink-500 group-hover:translate-x-0.5 transition shrink-0" aria-hidden="true">&nearr;</span>
+          </a>
+        `;
+      }).join("");
+    }
+
+    window.openAdminGovTab = () => {
+      openAdminModal();
+      if (state.isAdmin) {
+        switchAdminTab("govlinks");
+      } else {
+        showToast("กรุณาเข้าสู่ระบบผู้ดูแลเพื่อแก้ไขหรือเพิ่มลิงก์หน่วยงานราชการ");
+      }
+    };
+
+    window.saveGovLink = async (e) => {
+      e.preventDefault();
+      const safeUrl = sanitizeUrl(document.getElementById("govUrl").value.trim(), "", false);
+      if (!safeUrl) {
+        showToast("กรุณากรอกลิงก์เว็บไซต์หน่วยงานที่ถูกต้อง (ขึ้นต้นด้วย http:// หรือ https://)");
+        return;
+      }
+      const rawLogo = document.getElementById("govLogoUrl").value.trim();
+      const safeLogo = rawLogo ? convertGoogleDriveUrl(rawLogo) : "";
+
+      const existingId = document.getElementById("govId").value;
+      const record = {
+        id: existingId || `gov-${Date.now()}`,
+        name: document.getElementById("govName").value.trim(),
+        district: document.getElementById("govDistrict").value,
+        category: document.getElementById("govCategory").value,
+        url: safeUrl,
+        logoUrl: safeLogo,
+        desc: document.getElementById("govDesc").value.trim(),
+        updatedAt: Date.now()
+      };
+
+      let nextList = [];
+      if (existingId) {
+        nextList = state.govLinks.map((g) => (g.id === existingId ? record : g));
+      } else {
+        nextList = [record, ...state.govLinks];
+      }
+
+      state.govLinks = nextList;
+      renderGovLinks();
+      renderAdminGovLinks(state.govLinks);
+
+      if (state.firebaseReady && state.db) {
+        try {
+          await saveByModDoc("rdbuayai_govlinks", nextList, { count: nextList.length });
+          await markCollectionInitialized("govLinksInitialized");
+          showToast(existingId ? "อัปเดตลิงก์หน่วยงานราชการเรียบร้อยแล้ว" : "เพิ่มหน่วยงานราชการใหม่เรียบร้อยแล้ว");
+          resetGovLinkForm();
+        } catch (err) {
+          console.error(err);
+          showToast("เกิดข้อผิดพลาดในการบันทึกข้อมูลหน่วยงาน");
+        }
+      } else {
+        showToast(existingId ? "อัปเดตลิงก์หน่วยงานสำเร็จ" : "เพิ่มหน่วยงานราชการสำเร็จ");
+        resetGovLinkForm();
+      }
+    };
+
+    window.editGovLink = (id) => {
+      const item = state.govLinks.find((g) => g.id === id);
+      if (!item) return;
+      document.getElementById("govId").value = item.id;
+      document.getElementById("govName").value = item.name || "";
+      document.getElementById("govDistrict").value = item.district || "บัวใหญ่";
+      document.getElementById("govCategory").value = item.category || "local";
+      document.getElementById("govUrl").value = item.url || "";
+      document.getElementById("govLogoUrl").value = item.logoUrl || "";
+      document.getElementById("govDesc").value = item.desc || "";
+      document.getElementById("govFormTitle").textContent = "แก้ไขข้อมูลลิงก์หน่วยงานราชการ";
+      document.getElementById("cancelGovEditBtn").classList.remove("hidden");
+      document.getElementById("govLinkForm").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    window.resetGovLinkForm = () => {
+      document.getElementById("govLinkForm").reset();
+      document.getElementById("govId").value = "";
+      document.getElementById("govDistrict").value = "บัวใหญ่";
+      document.getElementById("govCategory").value = "local";
+      document.getElementById("govFormTitle").textContent = "เพิ่ม / แก้ไขลิงก์หน่วยงานราชการ";
+      document.getElementById("cancelGovEditBtn").classList.add("hidden");
+    };
+
+    window.deleteGovLink = async (id) => {
+      const item = state.govLinks.find((g) => g.id === id);
+      if (!item) return;
+      const ok = await askConfirm(`คุณต้องการลบ "${item.name}" ออกจากรายการหน่วยงานราชการใช่หรือไม่?`);
+      if (!ok) return;
+
+      const remaining = state.govLinks.filter((g) => g.id !== id);
+      state.govLinks = remaining;
+      if (document.getElementById("govId").value === id) resetGovLinkForm();
+      renderGovLinks();
+      renderAdminGovLinks(state.govLinks);
+
+      if (state.firebaseReady && state.db) {
+        try {
+          await saveByModDoc("rdbuayai_govlinks", remaining, { count: remaining.length });
+          await markCollectionInitialized("govLinksInitialized");
+          showToast("ลบรายการหน่วยงานราชการเรียบร้อยแล้ว");
+        } catch (err) {
+          console.error(err);
+          showToast("ไม่สามารถลบรายการได้");
+        }
+      } else {
+        showToast("ลบรายการหน่วยงานราชการเรียบร้อยแล้ว");
+      }
+    };
+
+    window.resetGovLinksToDefault = async () => {
+      const ok = await askConfirm("คุณต้องการคืนค่ารายชื่อและลิงก์หน่วยงานราชการทั้งหมดกลับเป็นค่าเริ่มต้นใช่หรือไม่?");
+      if (!ok) return;
+      const restored = [...DEFAULT_GOV_LINKS];
+      state.govLinks = restored;
+      resetGovLinkForm();
+      renderGovLinks();
+      renderAdminGovLinks(state.govLinks);
+      if (state.firebaseReady && state.db) {
+        try {
+          await saveByModDoc("rdbuayai_govlinks", restored, { count: restored.length });
+          await markCollectionInitialized("govLinksInitialized");
+          showToast("คืนค่ารายการหน่วยงานราชการเริ่มต้นเรียบร้อยแล้ว");
+        } catch (err) {
+          console.error(err);
+        }
+      } else {
+        showToast("คืนค่ารายการหน่วยงานราชการเริ่มต้นแล้ว");
+      }
+    };
+
+    function renderAdminGovLinks(items) {
+      const el = document.getElementById("adminGovLinksList");
+      const countEl = document.getElementById("adminGovTotalCount");
+      const list = Array.isArray(items) ? items : [];
+      if (countEl) countEl.textContent = String(list.length);
+      if (!el) return;
+      if (!list.length) {
+        el.innerHTML = `<p class="text-xs text-slate-400 py-3">ยังไม่มีรายการหน่วยงานราชการ</p>`;
+        return;
+      }
+      el.innerHTML = list.map((item) => {
+        const catMeta = GOV_CATEGORY_ICONS[item.category] || GOV_CATEGORY_ICONS.local;
+        const logoSrc = resolveGovLogoCandidate(item);
+        return `
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-white border border-slate-200">
+            <div class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0 overflow-hidden">
+              ${logoSrc ? `
+                <img src="${escapeHtml(logoSrc)}" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="w-7 h-7 object-contain" />
+                <span class="hidden w-full h-full flex items-center justify-center ${catMeta.iconWrap}">${catMeta.svg}</span>
+              ` : `
+                <span class="w-full h-full flex items-center justify-center ${catMeta.iconWrap}">${catMeta.svg}</span>
+              `}
+            </div>
+            <div class="flex-grow min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-medium text-slate-800 truncate">${escapeHtml(item.name)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[10px] font-semibold shrink-0">อ.${escapeHtml(item.district)}</span>
+              </div>
+              <div class="text-xs text-slate-400 truncate">${escapeHtml(item.url)}</div>
+            </div>
+            <div class="flex gap-1.5 shrink-0">
+              <button type="button" onclick="editGovLink('${escapeHtml(item.id)}')" class="px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-medium cursor-pointer">แก้ไขลิงก์</button>
+              <button type="button" onclick="deleteGovLink('${escapeHtml(item.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-medium cursor-pointer">ลบ</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
 
     // ================= 8. แสดงผลภาพกิจกรรมเด่น, สตูดิโอภาพ, ข่าวประชาสัมพันธ์, คลังภาพ และแบบแสดงรายการ =================
     function getHighlightedActivities() {
@@ -4286,8 +5154,11 @@
         emerald: "bg-emerald-50 text-emerald-700 border-emerald-100",
         pink: "bg-pink-50 text-pink-600 border-pink-100"
       };
-      grid.innerHTML = TAX_FORMS.map((f) => `
-        <a href="${escapeHtml(sanitizeUrl(f.url, 'https://www.rd.go.th', false))}" target="_blank" rel="noopener noreferrer"
+      const customUrls = state.settings.taxFormUrls || {};
+      grid.innerHTML = TAX_FORMS.map((f) => {
+        const resolvedUrl = sanitizeUrl((customUrls[f.code] || "").trim(), f.url, false);
+        return `
+        <a href="${escapeHtml(resolvedUrl)}" target="_blank" rel="noopener noreferrer"
           class="group bg-white/92 backdrop-blur-sm rounded-3xl p-5 shadow-md shadow-sky-100/50 border border-white hover:border-sky-200 hover:-translate-y-1 hover:shadow-lg transition flex flex-col justify-between gap-4">
           <div class="space-y-2">
             <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold border ${colorMap[f.color] || colorMap.sky}">
@@ -4302,7 +5173,8 @@
             <span>&nearr;</span>
           </div>
         </a>
-      `).join("");
+      `;
+      }).join("");
     }
 
     function renderEServices() {
@@ -4322,12 +5194,14 @@
           badge: "bg-pink-50 text-pink-600 border-pink-100"
         }
       };
+      const customServiceUrls = state.settings.eServiceUrls || {};
 
       grid.innerHTML = RD_E_SERVICES.map((srv) => {
         const st = styleMap[srv.color] || styleMap.sky;
-        const rawUrl = (srv.settingKey && state.settings[srv.settingKey])
-          ? state.settings[srv.settingKey].trim()
-          : srv.url;
+        const overrideByCode = (customServiceUrls[srv.code] || "").trim();
+        const rawUrl = overrideByCode
+          ? overrideByCode
+          : ((srv.settingKey && state.settings[srv.settingKey]) ? state.settings[srv.settingKey].trim() : srv.url);
         const resolvedUrl = sanitizeUrl(rawUrl, srv.url, false);
         return `
           <a href="${escapeHtml(resolvedUrl)}" target="_blank" rel="noopener noreferrer"
@@ -5113,6 +5987,7 @@
         staffPortalBtn.href = staffUrl || "#";
       }
 
+      renderTaxForms();
       renderEServices();
     }
 
@@ -5304,6 +6179,7 @@
       populateAdminSettingsForm();
       renderAdminActivities(state.activities);
       renderAdminNews(state.news);
+      renderAdminGovLinks(state.govLinks);
     }
 
     window.handlePasscodeLogin = async (e) => {
@@ -5379,7 +6255,7 @@
     };
 
     window.switchAdminTab = (tabName) => {
-      const tabs = ["activities", "news", "widget", "drive"];
+      const tabs = ["activities", "news", "govlinks", "widget", "drive"];
       tabs.forEach((t) => {
         const panel = document.getElementById(`admin-tab-${t}`);
         if (panel) panel.classList.toggle("hidden", t !== tabName);
@@ -5961,6 +6837,40 @@
       if (feedbackInp) feedbackInp.value = s.feedbackUrl || "";
       const staffPortalInp = document.getElementById("cfgLinkStaffPortal");
       if (staffPortalInp) staffPortalInp.value = s.staffPortalUrl || "";
+
+      const taxFormsWrap = document.getElementById("cfgTaxFormsLinksList");
+      if (taxFormsWrap) {
+        const customForms = s.taxFormUrls || {};
+        taxFormsWrap.innerHTML = TAX_FORMS.map((f, idx) => `
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">${escapeHtml(f.code)} — ${escapeHtml(f.title)}</label>
+            <input type="url" data-taxform-code="${escapeHtml(f.code)}" id="cfgTaxFormUrl_${idx}"
+              value="${escapeHtml((customForms[f.code] || "").trim() || f.url)}"
+              placeholder="${escapeHtml(f.url)}"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm outline-none focus:border-pink-400" />
+          </div>
+        `).join("");
+      }
+
+      const eServicesWrap = document.getElementById("cfgEServicesLinksList");
+      if (eServicesWrap) {
+        const customSrvs = s.eServiceUrls || {};
+        eServicesWrap.innerHTML = RD_E_SERVICES.map((srv, idx) => {
+          const currentVal = (customSrvs[srv.code] || "").trim()
+            || (srv.settingKey && s[srv.settingKey] ? s[srv.settingKey].trim() : "")
+            || srv.url;
+          return `
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">${escapeHtml(srv.code)} — ${escapeHtml(srv.title)}</label>
+              <input type="url" data-eservice-code="${escapeHtml(srv.code)}" id="cfgEServiceUrl_${idx}"
+                value="${escapeHtml(currentVal)}"
+                placeholder="${escapeHtml(srv.url)}"
+                class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm outline-none focus:border-sky-400" />
+            </div>
+          `;
+        }).join("");
+      }
+
       const driveInp = document.getElementById("cfgDriveScriptUrl");
       if (driveInp) driveInp.value = s.driveScriptUrl || "";
       const apiKeyVal = s.geminiApiKey || "";
@@ -5978,16 +6888,47 @@
 
     window.saveLinksSettings = async (e) => {
       e.preventDefault();
+      const nextTaxFormUrls = {};
+      document.querySelectorAll("[data-taxform-code]").forEach((inp) => {
+        const code = inp.getAttribute("data-taxform-code");
+        const defItem = TAX_FORMS.find((f) => f.code === code);
+        const safe = sanitizeUrl(inp.value.trim(), defItem ? defItem.url : "", false);
+        if (code && safe) nextTaxFormUrls[code] = safe;
+      });
+
+      const nextEServiceUrls = {};
+      document.querySelectorAll("[data-eservice-code]").forEach((inp) => {
+        const code = inp.getAttribute("data-eservice-code");
+        const defItem = RD_E_SERVICES.find((s) => s.code === code);
+        const safe = sanitizeUrl(inp.value.trim(), defItem ? defItem.url : "", false);
+        if (code && safe) nextEServiceUrls[code] = safe;
+      });
+
+      const efilingInputVal = sanitizeUrl(document.getElementById("cfgLinkEfiling").value.trim(), DEFAULT_SETTINGS.efilingUrl, false);
+      const rdWebInputVal = sanitizeUrl(document.getElementById("cfgLinkRdWeb").value.trim(), DEFAULT_SETTINGS.rdWebsiteUrl, false);
+      if (nextEServiceUrls["e-Filing"] && nextEServiceUrls["e-Filing"] !== (state.settings.eServiceUrls?.["e-Filing"] || state.settings.efilingUrl)) {
+        // คงค่าที่กรอกในช่อง e-Filing ของบริการอิเล็กทรอนิกส์ไว้เป็นหลัก
+      } else if (efilingInputVal !== state.settings.efilingUrl) {
+        nextEServiceUrls["e-Filing"] = efilingInputVal;
+      }
+      if (nextEServiceUrls["RD Portal"] && nextEServiceUrls["RD Portal"] !== (state.settings.eServiceUrls?.["RD Portal"] || state.settings.rdWebsiteUrl)) {
+        // คงค่าที่กรอกในช่อง RD Portal ของบริการอิเล็กทรอนิกส์ไว้เป็นหลัก
+      } else if (rdWebInputVal !== state.settings.rdWebsiteUrl) {
+        nextEServiceUrls["RD Portal"] = rdWebInputVal;
+      }
+
       const updated = {
         ...state.settings,
         lineOfficialUrl: sanitizeUrl(document.getElementById("cfgLinkLine").value.trim(), "", false),
         facebookUrl: sanitizeUrl(document.getElementById("cfgLinkFacebook").value.trim(), DEFAULT_SETTINGS.facebookUrl, false),
         onlineQueueUrl: sanitizeUrl(document.getElementById("cfgLinkQueue").value.trim(), "", false),
-        efilingUrl: sanitizeUrl(document.getElementById("cfgLinkEfiling").value.trim(), DEFAULT_SETTINGS.efilingUrl, false),
-        rdWebsiteUrl: sanitizeUrl(document.getElementById("cfgLinkRdWeb").value.trim(), DEFAULT_SETTINGS.rdWebsiteUrl, false),
+        efilingUrl: nextEServiceUrls["e-Filing"] || efilingInputVal,
+        rdWebsiteUrl: nextEServiceUrls["RD Portal"] || rdWebInputVal,
         googleMapsUrl: sanitizeUrl(document.getElementById("cfgLinkMaps").value.trim(), DEFAULT_SETTINGS.googleMapsUrl, false),
         feedbackUrl: sanitizeUrl((document.getElementById("cfgLinkFeedback")?.value || "").trim(), "", false),
         staffPortalUrl: sanitizeUrl((document.getElementById("cfgLinkStaffPortal")?.value || "").trim(), "", false),
+        taxFormUrls: nextTaxFormUrls,
+        eServiceUrls: nextEServiceUrls,
         lastSyncedAt: Date.now()
       };
       await persistSettings(updated, "บันทึกลิงก์ของปุ่มต่างๆ เรียบร้อยแล้ว");
@@ -6103,8 +7044,10 @@
       renderGallery();
       renderTaxForms();
       renderEServices();
+      renderGovLinks();
       renderAdminActivities(state.activities);
       renderAdminNews(state.news);
+      renderAdminGovLinks(state.govLinks);
       applyWidgetSettings();
       calculateVat();
       calculateWht();
@@ -6112,6 +7055,7 @@
       calculateSalaryTax();
       resetActivityForm();
       resetNewsForm();
+      resetGovLinkForm();
       restartHighlightAutoplay();
     }
 
