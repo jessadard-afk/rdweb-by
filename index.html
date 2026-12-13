@@ -1883,6 +1883,25 @@
                   </span>
                   <span class="text-sm font-semibold text-sky-600 group-hover:text-white transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
                 </a>
+
+                <button
+                  type="button"
+                  onclick="openComplaintModal()"
+                  class="fb-header-btn group w-full flex items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-amber-50/95 via-white to-rose-50/95 hover:from-rose-500 hover:via-pink-500 hover:to-amber-500 border border-rose-200/90 hover:border-transparent text-rose-950 hover:text-white shadow-xs hover:shadow-md hover:shadow-rose-200/60 transition-all duration-300 cursor-pointer"
+                >
+                  <span class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-amber-500 group-hover:bg-white/20 group-hover:from-white/25 group-hover:to-white/25 text-white flex items-center justify-center shrink-0 shadow-xs transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span class="text-left leading-tight">
+                      <span class="block text-sm font-semibold font-sans">ช่องทางร้องเรียน</span>
+                      <span class="block text-[11px] text-slate-500 group-hover:text-white/90 font-body transition-colors">แจ้งเรื่องร้องเรียนการปฏิบัติงานหรือพฤติกรรมไม่เหมาะสม (เก็บข้อมูลเป็นความลับ)</span>
+                    </span>
+                  </span>
+                  <span class="text-sm font-semibold text-rose-600 group-hover:text-white transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+                </button>
               </div>
             </div>
           </div>
@@ -2542,6 +2561,10 @@
             class="admin-tab px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap cursor-pointer">
             หน่วยงานราชการ
           </button>
+          <button onclick="switchAdminTab('complaints')" data-admin-tab="complaints"
+            class="admin-tab px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap cursor-pointer">
+            เรื่องร้องเรียน <span id="adminComplaintBadge" class="ml-1 px-1.5 py-0.2 rounded-full bg-rose-100 text-rose-700 text-[10px] font-semibold">0</span>
+          </button>
           <button onclick="switchAdminTab('widget')" data-admin-tab="widget"
             class="admin-tab px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap cursor-pointer">
             ตั้งค่า Widget น้องใบบัว
@@ -2798,6 +2821,20 @@
             </div>
           </div>
 
+          <!-- แท็บจัดการเรื่องร้องเรียนออนไลน์ -->
+          <div id="admin-tab-complaints" class="hidden space-y-4">
+            <div class="bg-rose-50/70 border border-rose-100 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h4 class="font-semibold text-rose-900">รายการเรื่องร้องเรียนจากประชาชน / ผู้เสียภาษี</h4>
+                <p class="text-xs text-slate-600 font-body mt-0.5">ตรวจสอบรายละเอียด ปรับสถานะการดำเนินการ หรือลบรายการที่เสร็จสิ้นแล้ว (ข้อมูลผู้ร้องเรียนถูกเก็บรักษาเป็นความลับ)</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white border border-rose-200 text-rose-700 text-xs font-semibold">
+                ทั้งหมด <span id="adminComplaintTotalCount">0</span> เรื่อง
+              </span>
+            </div>
+            <div id="adminComplaintsList" class="space-y-3"></div>
+          </div>
+
           <div id="admin-tab-widget" class="hidden">
             <form onsubmit="saveWidgetSettings(event)" class="bg-pink-50/50 border border-pink-100 rounded-2xl p-5 space-y-5">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -3007,118 +3044,208 @@
                     class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-pink-400" />
                 </div>
                 <div>
-                  <label class="block text-xs font-medium text-slate-700 mb-1">ลิงก์ปุ่ม ระบบ e-Filing กรมสรรพากร</label>
+                  <label class="block text-xs font-medium text-slate-700 mb-1">ลิงก์ระบบยื่นแบบออนไลน์ (e-Filing)</label>
                   <input id="cfgLinkEfiling" type="url" placeholder="https://efiling.rd.go.th"
                     class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-sky-400" />
                 </div>
                 <div>
-                  <label class="block text-xs font-medium text-slate-700 mb-1">ลิงก์ปุ่ม เว็บไซต์กรมสรรพากร</label>
+                  <label class="block text-xs font-medium text-slate-700 mb-1">ลิงก์เว็บไซต์หลักกรมสรรพากร</label>
                   <input id="cfgLinkRdWeb" type="url" placeholder="https://www.rd.go.th"
                     class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-sky-400" />
                 </div>
                 <div>
-                  <label class="block text-xs font-medium text-slate-700 mb-1">ลิงก์ปุ่ม เปิดนำทาง Google Maps</label>
-                  <input id="cfgLinkMaps" type="url" placeholder="https://www.google.com/maps/..."
+                  <label class="block text-xs font-medium text-slate-700 mb-1">ลิงก์แผนที่ Google Maps (หน้าติดต่อ)</label>
+                  <input id="cfgLinkMaps" type="url" placeholder="วางลิงก์ Google Maps..."
                     class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-emerald-400" />
                 </div>
                 <div>
-                  <label class="block text-xs font-medium text-slate-700 mb-1">ลิงก์ปุ่ม ส่งข้อเสนอแนะแก่เจ้าหน้าที่ (หน้าติดต่อ)</label>
-                  <input id="cfgLinkFeedback" type="url" placeholder="วางลิงก์แบบฟอร์มรับข้อเสนอแนะ..."
+                  <label class="block text-xs font-medium text-slate-700 mb-1">ลิงก์ปุ่ม ส่งข้อเสนอแนะแก่เจ้าหน้าที่</label>
+                  <input id="cfgLinkFeedback" type="url" placeholder="วางลิงก์แบบฟอร์มส่งข้อเสนอแนะ..."
                     class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-pink-400" />
                 </div>
                 <div>
-                  <label class="block text-xs font-medium text-slate-700 mb-1">ลิงก์ปุ่ม ระบบงานสำหรับเจ้าหน้าที่ (หน้าติดต่อ)</label>
-                  <input id="cfgLinkStaffPortal" type="url" placeholder="วางลิงก์ระบบงานสำหรับเจ้าหน้าที่เมื่อพร้อมใช้งาน..."
+                  <label class="block text-xs font-medium text-slate-700 mb-1">ลิงก์ปุ่ม ระบบงานสำหรับเจ้าหน้าที่</label>
+                  <input id="cfgLinkStaffPortal" type="url" placeholder="วางลิงก์ระบบงานสำหรับเจ้าหน้าที่..."
                     class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-sky-400" />
                 </div>
               </div>
 
-              <!-- ส่วนแก้ไขลิงก์เมนู "ดาวน์โหลดแบบแสดงรายการ" -->
               <div class="pt-3 border-t border-sky-200/70 space-y-3">
-                <div class="flex items-center justify-between">
-                  <h5 class="text-xs sm:text-sm font-semibold text-pink-800">แก้ไขลิงก์เมนู "ดาวน์โหลดแบบแสดงรายการ"</h5>
-                  <span class="text-[11px] text-slate-400 font-body">แก้ไข URL ดาวน์โหลดของแต่ละแบบฟอร์ม</span>
-                </div>
+                <h5 class="text-xs sm:text-sm font-semibold text-pink-800">แก้ไขลิงก์เมนู "ดาวน์โหลดแบบแสดงรายการ"</h5>
                 <div id="cfgTaxFormsLinksList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
               </div>
 
-              <!-- ส่วนแก้ไขลิงก์เมนู "บริการอิเล็กทรอนิกส์" -->
               <div class="pt-3 border-t border-sky-200/70 space-y-3">
-                <div class="flex items-center justify-between">
-                  <h5 class="text-xs sm:text-sm font-semibold text-sky-900">แก้ไขลิงก์เมนู "บริการอิเล็กทรอนิกส์"</h5>
-                  <span class="text-[11px] text-slate-400 font-body">แก้ไข URL ระบบออนไลน์ของกรมสรรพากร</span>
-                </div>
+                <h5 class="text-xs sm:text-sm font-semibold text-sky-900">แก้ไขลิงก์เมนู "บริการอิเล็กทรอนิกส์"</h5>
                 <div id="cfgEServicesLinksList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
               </div>
 
               <div class="flex justify-end">
-                <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium shadow-sm transition cursor-pointer">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium shadow-sm transition cursor-pointer">
                   บันทึกลิงก์ปุ่มทั้งหมด
                 </button>
               </div>
             </form>
 
-            <form onsubmit="saveSystemSettings(event)" class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+            <form onsubmit="saveSystemSettings(event)" class="bg-emerald-50/50 border border-emerald-100 rounded-2xl p-5 space-y-4">
               <div>
-                <h4 class="font-semibold text-slate-800">ตั้งค่า Google Drive, API Key และรหัสผ่านผู้ดูแลระบบ</h4>
-                <p class="text-xs text-slate-500 font-body mt-0.5">
-                  เชื่อมต่อ Google Apps Script เพื่อเก็บรูปภาพบน Google Drive และกำหนดรหัสผ่านผู้ดูแลระบบ
-                </p>
+                <h4 class="font-semibold text-emerald-900">ตั้งค่า Google Drive, AI และรหัสผ่านผู้ดูแลระบบ</h4>
+                <p class="text-xs text-slate-600 font-body mt-0.5">เชื่อมต่อ Google Apps Script เพื่อเก็บรูปภาพบน Google Drive และเปลี่ยนรหัสผ่านผู้ดูแล</p>
               </div>
-
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div class="sm:col-span-2">
-                  <label class="block text-xs font-medium text-slate-700 mb-1">Google Apps Script Web App URL (สำหรับอัปโหลดไฟล์ลง Google Drive)</label>
-                  <input id="cfgDriveScriptUrl" type="url" placeholder="https://script.google.com/macros/s/...../exec"
-                    class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-sky-400" />
+                  <label class="block text-xs font-medium text-slate-700 mb-1">Google Apps Script Web App URL (สำหรับอัปโหลดรูปลง Google Drive)</label>
+                  <input id="cfgDriveScriptUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-emerald-400" />
                 </div>
                 <div>
-                  <label class="block text-xs font-medium text-slate-700 mb-1">Gemini API Key (ซิงก์ร่วมกับ Widget น้องใบบัว)</label>
-                  <input id="cfgGeminiApiKey" type="password" placeholder="AIzaSy..."
-                    oninput="syncGeminiKeyInputs(this.value)"
-                    class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-sky-400" />
+                  <label class="block text-xs font-medium text-slate-700 mb-1">Gemini API Key (ซิงก์กับน้องใบบัว)</label>
+                  <input id="cfgGeminiApiKey" type="password" placeholder="AIzaSy..." oninput="syncGeminiKeyInputs(this.value)"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-emerald-400" />
                 </div>
                 <div>
-                  <label class="block text-xs font-medium text-slate-700 mb-1">เปลี่ยนรหัสผ่านผู้ดูแลระบบ (เว้นว่างหากไม่เปลี่ยน)</label>
-                  <input id="cfgAdminPasscode" type="password" placeholder="รหัสผ่านใหม่..."
-                    class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-sky-400" />
+                  <label class="block text-xs font-medium text-slate-700 mb-1">เปลี่ยนรหัสผ่านผู้ดูแลระบบใหม่ (เว้นว่างหากไม่เปลี่ยน)</label>
+                  <input id="cfgAdminPasscode" type="password" placeholder="กรอกรหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-emerald-400" />
                 </div>
               </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <button type="button" onclick="copyAppsScriptCode()"
-                  class="px-3.5 py-2 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-sky-700 text-xs font-medium transition cursor-pointer">
-                  คัดลอกโค้ด Google Apps Script
-                </button>
-                <button type="submit" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium shadow-sm transition cursor-pointer">
+              <div class="flex justify-end">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium shadow-sm transition cursor-pointer">
                   บันทึกการตั้งค่าระบบ
                 </button>
               </div>
-
-              <pre id="appsScriptSnippet" class="hidden">function doPost(e) {
-  var folderId = "ใส่_FOLDER_ID_ของ_GOOGLE_DRIVE_ที่นี่";
-  var data = JSON.parse(e.postData.contents);
-  var rootFolder = DriveApp.getFolderById(folderId);
-  var targetFolder = rootFolder;
-
-  // แยกโฟลเดอร์ย่อยตามชื่อกิจกรรมหรือวันที่อัตโนมัติ (ถ้ามี)
-  if (data.subFolder) {
-    var safeFolderName = String(data.subFolder).replace(/[\\/:*?"<>|]/g, "_").substring(0, 80);
-    var folders = rootFolder.getFoldersByName(safeFolderName);
-    targetFolder = folders.hasNext() ? folders.next() : rootFolder.createFolder(safeFolderName);
-  }
-
-  var blob = Utilities.newBlob(Utilities.base64Decode(data.base64), data.mimeType, data.fileName);
-  var file = targetFolder.createFile(blob);
-  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-
-  return ContentService.createTextOutput(JSON.stringify({
-    success: true,
-    fileId: file.getId(),
-    url: "https://lh3.googleusercontent.com/d/" + file.getId()
-  })).setMimeType(ContentService.MimeType.JSON);
-}</pre>
             </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: ช่องทางร้องเรียนออนไลน์ ================= -->
+  <div id="complaintModal" onclick="closeComplaintModal(event)"
+    class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col" onclick="event.stopPropagation()">
+      <div class="px-6 py-4 bg-gradient-to-r from-rose-600 via-pink-500 to-amber-500 text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <div>
+            <h3 class="text-base sm:text-lg font-semibold leading-tight">ช่องทางร้องเรียนออนไลน์</h3>
+            <p class="text-xs text-white/90">สำนักงานสรรพากรพื้นที่สาขาบัวใหญ่ • เก็บข้อมูลเป็นความลับ</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeComplaintModal()" aria-label="ปิดหน้าต่างร้องเรียน"
+          class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-xl cursor-pointer">&times;</button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto flex-grow">
+        <!-- ฟอร์มกรอกเรื่องร้องเรียน -->
+        <form id="complaintForm" onsubmit="submitComplaint(event)" class="space-y-4">
+          <div class="rounded-2xl bg-rose-50/75 border border-rose-100 p-3.5 text-xs text-rose-900 font-body leading-relaxed">
+            ท่านสามารถแจ้งเรื่องร้องเรียนเกี่ยวกับการให้บริการ ความล่าช้า หรือพฤติกรรมที่ไม่เหมาะสมของเจ้าหน้าที่ ข้อมูลของท่านจะถูกเก็บรักษาเป็นความลับและส่งถึงผู้บังคับบัญชาโดยตรง
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">ประเภทเรื่องร้องเรียน *</label>
+              <select id="cmpCategory" required
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-rose-400">
+                <option value="การให้บริการและความล่าช้า">การให้บริการและความล่าช้า</option>
+                <option value="พฤติกรรมและการปฏิบัติหน้าที่">พฤติกรรมและการปฏิบัติหน้าที่ของเจ้าหน้าที่</option>
+                <option value="ร้องเรียนทุจริต / ประพฤติมิชอบ">ร้องเรียนทุจริต / ประพฤติมิชอบ</option>
+                <option value="สถานที่และสิ่งอำนวยความสะดวก">สถานที่และสิ่งอำนวยความสะดวก</option>
+                <option value="เรื่องร้องเรียนอื่นๆ">เรื่องร้องเรียนอื่นๆ</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">วันที่เกิดเหตุ (โดยประมาณ)</label>
+              <input id="cmpIncidentDate" type="date"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-rose-400" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">หัวข้อเรื่องร้องเรียน *</label>
+            <input id="cmpSubject" type="text" required maxlength="160" placeholder="ระบุหัวข้อเรื่องที่ต้องการร้องเรียนโดยสรุป"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-rose-400" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">รายละเอียดเหตุการณ์ *</label>
+            <textarea id="cmpDetail" rows="4" required maxlength="2000" placeholder="อธิบายรายละเอียดเหตุการณ์ วันเวลา จุดบริการ หรือบุคคลที่เกี่ยวข้อง..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-rose-400"></textarea>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-700">ข้อมูลผู้ร้องเรียน (ไม่บังคับ สามารถไม่ระบุชื่อได้)</span>
+              <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+                <input id="cmpAnonymous" type="checkbox" onchange="toggleComplaintAnonymous(this.checked)" class="rounded text-rose-500" />
+                <span>ไม่ประสงค์ออกนาม</span>
+              </label>
+            </div>
+            <div id="cmpReporterFields" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-medium text-slate-600 mb-1">ชื่อ - นามสกุล</label>
+                <input id="cmpName" type="text" maxlength="100" placeholder="ระบุชื่อผู้แจ้ง (ถ้ามี)"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs outline-none focus:border-rose-400" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-600 mb-1">เบอร์โทรศัพท์ / อีเมลติดต่อกลับ</label>
+                <input id="cmpContact" type="text" maxlength="100" placeholder="ระบุเบอร์โทรหรืออีเมล (ถ้ามี)"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs outline-none focus:border-rose-400" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <button type="button" onclick="copyComplaintDirectLink()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs sm:text-sm font-medium transition cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" stroke-linecap="round" />
+              </svg>
+              <span>คัดลอกลิงก์ฟอร์มนี้</span>
+            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="closeComplaintModal()"
+                class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium cursor-pointer">
+                ยกเลิก
+              </button>
+              <button type="submit" id="cmpSubmitBtn"
+                class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white text-sm font-semibold shadow-md transition cursor-pointer">
+                ส่งเรื่องร้องเรียน
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- หน้าจอแจ้งผลเมื่อส่งเรื่องร้องเรียนสำเร็จ -->
+        <div id="complaintSuccessView" class="hidden py-6 text-center space-y-4">
+          <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <h4 class="text-lg font-semibold text-slate-800">ส่งเรื่องร้องเรียนเรียบร้อยแล้ว</h4>
+            <p class="text-xs sm:text-sm text-slate-600 font-body">ระบบได้บันทึกเรื่องร้องเรียนของท่านเข้าสู่ฐานข้อมูลเรียบร้อยแล้ว</p>
+          </div>
+          <div class="inline-block px-5 py-3 rounded-2xl bg-rose-50 border border-rose-200">
+            <div class="text-[11px] text-rose-600 font-medium">รหัสอ้างอิงเรื่องร้องเรียน</div>
+            <div id="cmpRefCode" class="text-lg font-bold text-rose-800 tracking-wider mt-0.5">CMP-000000</div>
+          </div>
+          <p class="text-xs text-slate-500 font-body max-w-md mx-auto">
+            หากต้องการติดตามผลเพิ่มเติม สามารถแจ้งรหัสอ้างอิงนี้ได้ที่สำนักงานสรรพากรพื้นที่สาขาบัวใหญ่ โทร. 044-461782
+          </p>
+          <div class="pt-2">
+            <button type="button" onclick="closeComplaintModal()"
+              class="px-6 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium shadow-sm cursor-pointer">
+              ปิดหน้าต่าง
+            </button>
           </div>
         </div>
       </div>
@@ -3895,6 +4022,7 @@
       activities: [...DEFAULT_ACTIVITIES],
       news: [...DEFAULT_NEWS],
       govLinks: [...DEFAULT_GOV_LINKS],
+      complaints: [],
       govDistrictFilter: "all",
       settings: { ...DEFAULT_SETTINGS },
       draftMascotPreset: "chibi",
@@ -4193,6 +4321,16 @@
         if (state.isAdmin) renderAdminGovLinks(state.govLinks);
       }, (err) => console.warn("GovLinks snapshot:", err?.code || err?.message)));
 
+      const complaintsDocRef = doc(state.db, "artifacts", state.appId, "public", "data", "by_mod_data", "rdbuayai_complaints");
+      state.unsubscribers.push(onSnapshot(complaintsDocRef, (snap) => {
+        const parsed = parseByModDoc(snap, []);
+        const list = Array.isArray(parsed) ? parsed : [];
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        state.complaints = list;
+        updateComplaintBadges();
+        if (state.isAdmin) renderAdminComplaints(state.complaints);
+      }, (err) => console.warn("Complaints snapshot:", err?.code || err?.message)));
+
       const statsRef = doc(state.db, "artifacts", state.appId, "public", "data", "by_mod_data", "rdbuayai_stats");
       state.unsubscribers.push(onSnapshot(statsRef, (snap) => {
         if (snap.exists()) {
@@ -4426,6 +4564,231 @@
         showToast("ช่องทางส่งข้อเสนอแนะแก่เจ้าหน้าที่อยู่ระหว่างเตรียมเชื่อมต่อลิงก์ (ตั้งค่าได้ที่แผงควบคุมผู้ดูแล)");
       }
     };
+
+    // ================= 4.5 ระบบช่องทางร้องเรียนออนไลน์ =================
+    function getComplaintDirectUrl() {
+      const url = new URL(window.location.href);
+      url.searchParams.set("page", "complaint");
+      url.hash = "complaint";
+      return url.toString();
+    }
+
+    window.copyComplaintDirectLink = () => {
+      const link = getComplaintDirectUrl();
+      const ta = document.createElement("textarea");
+      ta.value = link;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("คัดลอกลิงก์ช่องทางร้องเรียนแล้ว: " + link);
+    };
+
+    function checkDirectRouteFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const pageParam = (params.get("page") || "").toLowerCase();
+        const hashVal = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+        if (pageParam === "complaint" || hashVal === "complaint") {
+          navigateTo("contact");
+          openComplaintModal();
+        }
+      } catch (_) {}
+    }
+
+    window.openComplaintModal = () => {
+      const form = document.getElementById("complaintForm");
+      const successView = document.getElementById("complaintSuccessView");
+      if (form) {
+        form.reset();
+        form.classList.remove("hidden");
+      }
+      if (successView) successView.classList.add("hidden");
+      const dateInp = document.getElementById("cmpIncidentDate");
+      if (dateInp) dateInp.value = new Date().toISOString().slice(0, 10);
+      toggleComplaintAnonymous(false);
+      document.getElementById("complaintModal")?.classList.remove("hidden");
+    };
+
+    window.closeComplaintModal = () => {
+      document.getElementById("complaintModal")?.classList.add("hidden");
+      try {
+        const url = new URL(window.location.href);
+        if (url.searchParams.get("page") === "complaint" || url.hash === "#complaint") {
+          url.searchParams.delete("page");
+          url.hash = "";
+          window.history.replaceState({}, "", url.toString());
+        }
+      } catch (_) {}
+    };
+
+    window.toggleComplaintAnonymous = (isAnon) => {
+      const wrap = document.getElementById("cmpReporterFields");
+      const nameInp = document.getElementById("cmpName");
+      const contactInp = document.getElementById("cmpContact");
+      if (wrap) wrap.classList.toggle("opacity-50", !!isAnon);
+      if (nameInp) {
+        nameInp.disabled = !!isAnon;
+        if (isAnon) nameInp.value = "";
+      }
+      if (contactInp) {
+        contactInp.disabled = !!isAnon;
+        if (isAnon) contactInp.value = "";
+      }
+    };
+
+    function updateComplaintBadges() {
+      const list = Array.isArray(state.complaints) ? state.complaints : [];
+      const pendingCount = list.filter((c) => (c.status || "รอดำเนินการ") === "รอดำเนินการ").length;
+      const badge = document.getElementById("adminComplaintBadge");
+      const totalEl = document.getElementById("adminComplaintTotalCount");
+      if (badge) badge.textContent = String(pendingCount);
+      if (totalEl) totalEl.textContent = String(list.length);
+    }
+
+    window.submitComplaint = async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById("cmpSubmitBtn");
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "กำลังส่งข้อมูล...";
+      }
+
+      const isAnon = !!document.getElementById("cmpAnonymous")?.checked;
+      const now = Date.now();
+      const refCode = `CMP-${String(now).slice(-6)}`;
+      const record = {
+        id: `cmp-${now}`,
+        refCode,
+        category: document.getElementById("cmpCategory")?.value || "เรื่องร้องเรียนอื่นๆ",
+        incidentDate: document.getElementById("cmpIncidentDate")?.value || "",
+        subject: (document.getElementById("cmpSubject")?.value || "").trim(),
+        detail: (document.getElementById("cmpDetail")?.value || "").trim(),
+        isAnonymous: isAnon,
+        reporterName: isAnon ? "ไม่ประสงค์ออกนาม" : ((document.getElementById("cmpName")?.value || "").trim() || "ไม่ระบุชื่อ"),
+        reporterContact: isAnon ? "-" : ((document.getElementById("cmpContact")?.value || "").trim() || "-"),
+        status: "รอดำเนินการ",
+        createdAt: now
+      };
+
+      const nextList = [record, ...(Array.isArray(state.complaints) ? state.complaints : [])];
+      state.complaints = nextList;
+      updateComplaintBadges();
+      if (state.isAdmin) renderAdminComplaints(state.complaints);
+
+      try {
+        if (state.firebaseReady && state.db) {
+          await saveByModDoc("rdbuayai_complaints", nextList, { count: nextList.length });
+        }
+        document.getElementById("cmpRefCode").textContent = refCode;
+        document.getElementById("complaintForm")?.classList.add("hidden");
+        document.getElementById("complaintSuccessView")?.classList.remove("hidden");
+        showToast("ส่งเรื่องร้องเรียนเรียบร้อยแล้ว");
+      } catch (err) {
+        console.error("Submit complaint error:", err);
+        showToast("เกิดข้อผิดพลาดในการส่งเรื่องร้องเรียน กรุณาลองใหม่อีกครั้ง");
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "ส่งเรื่องร้องเรียน";
+        }
+      }
+    };
+
+    window.updateComplaintStatus = async (id, newStatus) => {
+      const nextList = state.complaints.map((c) => (c.id === id ? { ...c, status: newStatus, updatedAt: Date.now() } : c));
+      state.complaints = nextList;
+      updateComplaintBadges();
+      renderAdminComplaints(state.complaints);
+      if (state.firebaseReady && state.db) {
+        try {
+          await saveByModDoc("rdbuayai_complaints", nextList, { count: nextList.length });
+          showToast(`อัปเดตสถานะเป็น "${newStatus}" แล้ว`);
+        } catch (err) {
+          console.error(err);
+          showToast("ไม่สามารถอัปเดตสถานะได้");
+        }
+      } else {
+        showToast(`อัปเดตสถานะเป็น "${newStatus}" แล้ว`);
+      }
+    };
+
+    window.deleteComplaint = async (id) => {
+      const item = state.complaints.find((c) => c.id === id);
+      if (!item) return;
+      const ok = await askConfirm(`คุณต้องการลบเรื่องร้องเรียนรหัส "${item.refCode}" ใช่หรือไม่?`);
+      if (!ok) return;
+      const remaining = state.complaints.filter((c) => c.id !== id);
+      state.complaints = remaining;
+      updateComplaintBadges();
+      renderAdminComplaints(state.complaints);
+      if (state.firebaseReady && state.db) {
+        try {
+          await saveByModDoc("rdbuayai_complaints", remaining, { count: remaining.length });
+          showToast("ลบรายการเรื่องร้องเรียนเรียบร้อยแล้ว");
+        } catch (err) {
+          console.error(err);
+          showToast("ไม่สามารถลบรายการได้");
+        }
+      } else {
+        showToast("ลบรายการเรื่องร้องเรียนเรียบร้อยแล้ว");
+      }
+    };
+
+    function renderAdminComplaints(items) {
+      const el = document.getElementById("adminComplaintsList");
+      const list = Array.isArray(items) ? items : [];
+      updateComplaintBadges();
+      if (!el) return;
+      if (!list.length) {
+        el.innerHTML = `<div class="text-center py-8 text-xs text-slate-400 bg-white rounded-2xl border border-slate-200">ยังไม่มีเรื่องร้องเรียนในระบบ</div>`;
+        return;
+      }
+      el.innerHTML = list.map((item) => {
+        const dt = item.createdAt
+          ? new Date(item.createdAt).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" })
+          : "-";
+        const status = item.status || "รอดำเนินการ";
+        const statusBadge = status === "ดำเนินการแล้ว"
+          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+          : status === "กำลังตรวจสอบ"
+          ? "bg-amber-50 text-amber-700 border-amber-200"
+          : "bg-rose-50 text-rose-700 border-rose-200";
+        return `
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2.5 shadow-2xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">${escapeHtml(item.refCode || "-")}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-pink-50 text-pink-700 text-[11px] font-medium">${escapeHtml(item.category || "")}</span>
+                <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${statusBadge}">${escapeHtml(status)}</span>
+              </div>
+              <span class="text-[11px] text-slate-400">แจ้งเมื่อ ${escapeHtml(dt)}</span>
+            </div>
+            <div>
+              <h5 class="text-sm font-semibold text-slate-800">${escapeHtml(item.subject || "")}</h5>
+              <p class="text-xs text-slate-600 font-body mt-1 whitespace-pre-line leading-relaxed">${escapeHtml(item.detail || "")}</p>
+            </div>
+            <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="text-slate-500 font-body">
+                ผู้แจ้ง: <strong class="text-slate-700">${escapeHtml(item.reporterName || "ไม่ระบุ")}</strong>
+                ${item.reporterContact && item.reporterContact !== "-" ? ` • ติดต่อ: <span class="text-sky-700">${escapeHtml(item.reporterContact)}</span>` : ""}
+                ${item.incidentDate ? ` • วันที่เกิดเหตุ: ${escapeHtml(formatThaiDate(item.incidentDate))}` : ""}
+              </div>
+              <div class="flex items-center gap-1.5">
+                <select onchange="updateComplaintStatus('${escapeHtml(item.id)}', this.value)"
+                  class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 outline-none cursor-pointer">
+                  <option value="รอดำเนินการ" ${status === "รอดำเนินการ" ? "selected" : ""}>รอดำเนินการ</option>
+                  <option value="กำลังตรวจสอบ" ${status === "กำลังตรวจสอบ" ? "selected" : ""}>กำลังตรวจสอบ</option>
+                  <option value="ดำเนินการแล้ว" ${status === "ดำเนินการแล้ว" ? "selected" : ""}>ดำเนินการแล้ว</option>
+                </select>
+                <button type="button" onclick="deleteComplaint('${escapeHtml(item.id)}')"
+                  class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-medium cursor-pointer">ลบ</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
 
     function initInteractiveWidgetResizers() {
       const handle = document.getElementById("chatResizeHandle");
@@ -6180,6 +6543,7 @@
       renderAdminActivities(state.activities);
       renderAdminNews(state.news);
       renderAdminGovLinks(state.govLinks);
+      renderAdminComplaints(state.complaints);
     }
 
     window.handlePasscodeLogin = async (e) => {
@@ -6255,7 +6619,7 @@
     };
 
     window.switchAdminTab = (tabName) => {
-      const tabs = ["activities", "news", "govlinks", "widget", "drive"];
+      const tabs = ["activities", "news", "govlinks", "complaints", "widget", "drive"];
       tabs.forEach((t) => {
         const panel = document.getElementById(`admin-tab-${t}`);
         if (panel) panel.classList.toggle("hidden", t !== tabName);
@@ -7065,6 +7429,7 @@
       initInteractiveWidgetResizers();
       renderAll();
       initFirebase();
+      checkDirectRouteFromUrl();
     });
   </script>
 </body>
