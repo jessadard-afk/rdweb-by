@@ -1021,6 +1021,48 @@
           </div>
         </a>
 
+        <a
+          href="https://jessadard-afk.github.io/g-laborpay-pro/"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="trackGLaborProClick()"
+          class="calc-card-btn group block bg-gradient-to-r from-emerald-50/95 via-white to-amber-50/90 backdrop-blur-sm rounded-3xl p-5 sm:p-6 border border-emerald-200/90 shadow-md shadow-emerald-100/70 hover:border-amber-300"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <span class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-500 to-amber-500 text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-semibold">แนะนำ • ใช้งานฟรี</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/90 border border-emerald-200 text-emerald-700 text-[11px] font-semibold shadow-2xs">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>ผู้เข้าใช้งานแล้ว <strong id="gLaborProClickCount" class="tabular-nums">0</strong> ครั้ง</span>
+                  </span>
+                </div>
+                <h3 class="text-base sm:text-lg font-semibold text-slate-800 group-hover:text-emerald-700 transition leading-snug">
+                  G-Labor Pro โปรแกรมบันทึกค่าใช้จ่ายแรงงาน (ฟรี)
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-500 font-body">
+                  ระบบช่วยบันทึกและจัดการเอกสารหลักฐานการจ่ายค่าแรงงาน พร้อมสรุปยอดค่าใช้จ่ายแรงงานอย่างเป็นระบบ
+                </p>
+              </div>
+            </div>
+            <span class="self-start sm:self-center inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-amber-500 group-hover:from-amber-500 group-hover:to-emerald-600 text-white text-xs sm:text-sm font-medium shadow-sm shrink-0 transition">
+              <span>เข้าใช้งานระบบ</span>
+              <span aria-hidden="true">&nearr;</span>
+            </span>
+          </div>
+        </a>
+
         <!-- ป้ายโมดูลคำนวณภาษีทั้ง 4 รูปแบบ พร้อมพื้นหลังไล่สีสวยงามและลายน้ำไอคอนที่เกี่ยวข้อง -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <button type="button" onclick="selectCalculator('vat')" data-calc-card="vat"
@@ -4037,6 +4079,7 @@
       highlightPaused: false,
       vatAutomateClicks: 0,
       ivatAutoformClicks: 0,
+      gLaborProClicks: 0,
       calendarLoaded: false,
       chatHistory: [],
       chatOpen: false,
@@ -4337,14 +4380,18 @@
           const parsed = parseByModDoc(snap, {});
           const count = Number(parsed?.vatAutomateClicks) || 0;
           const ivatCount = Number(parsed?.ivatAutoformClicks) || 0;
+          const glaborCount = Number(parsed?.gLaborProClicks) || 0;
           state.vatAutomateClicks = count;
           state.ivatAutoformClicks = ivatCount;
+          state.gLaborProClicks = glaborCount;
           try {
             localStorage.setItem("rdbuayai_vat_automate_clicks", String(count));
             localStorage.setItem("rdbuayai_ivat_autoform_clicks", String(ivatCount));
+            localStorage.setItem("rdbuayai_glabor_pro_clicks", String(glaborCount));
           } catch (_) {}
           renderVatAutomateClicks();
           renderIvatAutoformClicks();
+          renderGLaborProClicks();
         }
       }, (err) => console.warn("Stats snapshot:", err?.code || err?.message)));
     }
@@ -4363,6 +4410,13 @@
       }
     }
 
+    function renderGLaborProClicks() {
+      const el = document.getElementById("gLaborProClickCount");
+      if (el) {
+        el.textContent = (Number(state.gLaborProClicks) || 0).toLocaleString("th-TH");
+      }
+    }
+
     window.trackVatAutomateClick = async () => {
       state.vatAutomateClicks = (Number(state.vatAutomateClicks) || 0) + 1;
       renderVatAutomateClicks();
@@ -4375,10 +4429,53 @@
           await saveByModDoc("rdbuayai_stats", {
             vatAutomateClicks: state.vatAutomateClicks,
             ivatAutoformClicks: state.ivatAutoformClicks,
+            gLaborProClicks: state.gLaborProClicks,
             lastClickedAt: Date.now()
           }, { vatAutomateClicks: increment(1) });
         } catch (err) {
           console.warn("Track vatAutomate click:", err?.code || err?.message);
+        }
+      }
+    };
+
+    window.trackIvatAutoformClick = async () => {
+      state.ivatAutoformClicks = (Number(state.ivatAutoformClicks) || 0) + 1;
+      renderIvatAutoformClicks();
+      try {
+        localStorage.setItem("rdbuayai_ivat_autoform_clicks", String(state.ivatAutoformClicks));
+      } catch (_) {}
+
+      if (state.firebaseReady && state.db) {
+        try {
+          await saveByModDoc("rdbuayai_stats", {
+            vatAutomateClicks: state.vatAutomateClicks,
+            ivatAutoformClicks: state.ivatAutoformClicks,
+            gLaborProClicks: state.gLaborProClicks,
+            lastClickedAt: Date.now()
+          }, { ivatAutoformClicks: increment(1) });
+        } catch (err) {
+          console.warn("Track ivatAutoform click:", err?.code || err?.message);
+        }
+      }
+    };
+
+    window.trackGLaborProClick = async () => {
+      state.gLaborProClicks = (Number(state.gLaborProClicks) || 0) + 1;
+      renderGLaborProClicks();
+      try {
+        localStorage.setItem("rdbuayai_glabor_pro_clicks", String(state.gLaborProClicks));
+      } catch (_) {}
+
+      if (state.firebaseReady && state.db) {
+        try {
+          await saveByModDoc("rdbuayai_stats", {
+            vatAutomateClicks: state.vatAutomateClicks,
+            ivatAutoformClicks: state.ivatAutoformClicks,
+            gLaborProClicks: state.gLaborProClicks,
+            lastClickedAt: Date.now()
+          }, { gLaborProClicks: increment(1) });
+        } catch (err) {
+          console.warn("Track gLaborPro click:", err?.code || err?.message);
         }
       }
     };
@@ -7398,9 +7495,12 @@
         if (savedClicks > state.vatAutomateClicks) state.vatAutomateClicks = savedClicks;
         const savedIvatClicks = Number(localStorage.getItem("rdbuayai_ivat_autoform_clicks")) || 0;
         if (savedIvatClicks > state.ivatAutoformClicks) state.ivatAutoformClicks = savedIvatClicks;
+        const savedGLaborClicks = Number(localStorage.getItem("rdbuayai_glabor_pro_clicks")) || 0;
+        if (savedGLaborClicks > state.gLaborProClicks) state.gLaborProClicks = savedGLaborClicks;
       } catch (_) {}
       renderVatAutomateClicks();
       renderIvatAutoformClicks();
+      renderGLaborProClicks();
       initMascotPresetThumbnails();
       initCalendarControls();
       renderHighlights();
