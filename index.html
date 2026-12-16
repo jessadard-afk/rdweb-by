@@ -940,6 +940,47 @@
         </div>
 
         <a
+          href="https://jessadard-afk.github.io/tracking-system-pp-buayai/"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="trackTrackingSystemClick()"
+          class="calc-card-btn group block bg-gradient-to-r from-indigo-50/95 via-white to-sky-50/90 backdrop-blur-sm rounded-3xl p-5 sm:p-6 border border-indigo-200/90 shadow-md shadow-indigo-100/70 hover:border-sky-300"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <span class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-indigo-600 via-sky-500 to-teal-400 text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+                  <path d="M8.5 11l1.8 1.8 3.4-3.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-semibold">บริการติดตามสถานะ • ออนไลน์</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/90 border border-indigo-200 text-indigo-700 text-[11px] font-semibold shadow-2xs">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>ผู้เข้าใช้งานแล้ว <strong id="trackingSystemClickCount" class="tabular-nums">0</strong> ครั้ง</span>
+                  </span>
+                </div>
+                <h3 class="text-base sm:text-lg font-semibold text-slate-800 group-hover:text-indigo-700 transition leading-snug">
+                  Tracking System ระบบติดตามความคืบหน้าการยื่นคำร้องทางภาษี
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-500 font-body">
+                  ตรวจสอบสถานะและติดตามความคืบหน้าการยื่นคำร้องทางภาษีกับสำนักงานสรรพากรพื้นที่สาขาบัวใหญ่ได้ตลอด 24 ชั่วโมง
+                </p>
+              </div>
+            </div>
+            <span class="self-start sm:self-center inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 group-hover:from-sky-500 group-hover:to-indigo-600 text-white text-xs sm:text-sm font-medium shadow-sm shrink-0 transition">
+              <span>ติดตามสถานะ</span>
+              <span aria-hidden="true">&nearr;</span>
+            </span>
+          </div>
+        </a>
+
+        <a
           href="https://sites.google.com/view/vatautomate/"
           target="_blank"
           rel="noopener noreferrer"
@@ -4077,6 +4118,7 @@
       highlightIndex: 0,
       highlightTimer: null,
       highlightPaused: false,
+      trackingSystemClicks: 0,
       vatAutomateClicks: 0,
       ivatAutoformClicks: 0,
       gLaborProClicks: 0,
@@ -4378,22 +4420,33 @@
       state.unsubscribers.push(onSnapshot(statsRef, (snap) => {
         if (snap.exists()) {
           const parsed = parseByModDoc(snap, {});
+          const trackingCount = Number(parsed?.trackingSystemClicks) || 0;
           const count = Number(parsed?.vatAutomateClicks) || 0;
           const ivatCount = Number(parsed?.ivatAutoformClicks) || 0;
           const glaborCount = Number(parsed?.gLaborProClicks) || 0;
+          state.trackingSystemClicks = trackingCount;
           state.vatAutomateClicks = count;
           state.ivatAutoformClicks = ivatCount;
           state.gLaborProClicks = glaborCount;
           try {
+            localStorage.setItem("rdbuayai_tracking_system_clicks", String(trackingCount));
             localStorage.setItem("rdbuayai_vat_automate_clicks", String(count));
             localStorage.setItem("rdbuayai_ivat_autoform_clicks", String(ivatCount));
             localStorage.setItem("rdbuayai_glabor_pro_clicks", String(glaborCount));
           } catch (_) {}
+          renderTrackingSystemClicks();
           renderVatAutomateClicks();
           renderIvatAutoformClicks();
           renderGLaborProClicks();
         }
       }, (err) => console.warn("Stats snapshot:", err?.code || err?.message)));
+    }
+
+    function renderTrackingSystemClicks() {
+      const el = document.getElementById("trackingSystemClickCount");
+      if (el) {
+        el.textContent = (Number(state.trackingSystemClicks) || 0).toLocaleString("th-TH");
+      }
     }
 
     function renderVatAutomateClicks() {
@@ -4417,6 +4470,28 @@
       }
     }
 
+    window.trackTrackingSystemClick = async () => {
+      state.trackingSystemClicks = (Number(state.trackingSystemClicks) || 0) + 1;
+      renderTrackingSystemClicks();
+      try {
+        localStorage.setItem("rdbuayai_tracking_system_clicks", String(state.trackingSystemClicks));
+      } catch (_) {}
+
+      if (state.firebaseReady && state.db) {
+        try {
+          await saveByModDoc("rdbuayai_stats", {
+            trackingSystemClicks: state.trackingSystemClicks,
+            vatAutomateClicks: state.vatAutomateClicks,
+            ivatAutoformClicks: state.ivatAutoformClicks,
+            gLaborProClicks: state.gLaborProClicks,
+            lastClickedAt: Date.now()
+          }, { trackingSystemClicks: increment(1) });
+        } catch (err) {
+          console.warn("Track trackingSystem click:", err?.code || err?.message);
+        }
+      }
+    };
+
     window.trackVatAutomateClick = async () => {
       state.vatAutomateClicks = (Number(state.vatAutomateClicks) || 0) + 1;
       renderVatAutomateClicks();
@@ -4427,6 +4502,7 @@
       if (state.firebaseReady && state.db) {
         try {
           await saveByModDoc("rdbuayai_stats", {
+            trackingSystemClicks: state.trackingSystemClicks,
             vatAutomateClicks: state.vatAutomateClicks,
             ivatAutoformClicks: state.ivatAutoformClicks,
             gLaborProClicks: state.gLaborProClicks,
@@ -4448,6 +4524,7 @@
       if (state.firebaseReady && state.db) {
         try {
           await saveByModDoc("rdbuayai_stats", {
+            trackingSystemClicks: state.trackingSystemClicks,
             vatAutomateClicks: state.vatAutomateClicks,
             ivatAutoformClicks: state.ivatAutoformClicks,
             gLaborProClicks: state.gLaborProClicks,
@@ -4469,6 +4546,7 @@
       if (state.firebaseReady && state.db) {
         try {
           await saveByModDoc("rdbuayai_stats", {
+            trackingSystemClicks: state.trackingSystemClicks,
             vatAutomateClicks: state.vatAutomateClicks,
             ivatAutoformClicks: state.ivatAutoformClicks,
             gLaborProClicks: state.gLaborProClicks,
@@ -7491,6 +7569,8 @@
     // ================= 13. เริ่มต้นแสดงผลทั้งหมด =================
     function renderAll() {
       try {
+        const savedTrackingClicks = Number(localStorage.getItem("rdbuayai_tracking_system_clicks")) || 0;
+        if (savedTrackingClicks > state.trackingSystemClicks) state.trackingSystemClicks = savedTrackingClicks;
         const savedClicks = Number(localStorage.getItem("rdbuayai_vat_automate_clicks")) || 0;
         if (savedClicks > state.vatAutomateClicks) state.vatAutomateClicks = savedClicks;
         const savedIvatClicks = Number(localStorage.getItem("rdbuayai_ivat_autoform_clicks")) || 0;
@@ -7498,6 +7578,7 @@
         const savedGLaborClicks = Number(localStorage.getItem("rdbuayai_glabor_pro_clicks")) || 0;
         if (savedGLaborClicks > state.gLaborProClicks) state.gLaborProClicks = savedGLaborClicks;
       } catch (_) {}
+      renderTrackingSystemClicks();
       renderVatAutomateClicks();
       renderIvatAutoformClicks();
       renderGLaborProClicks();
