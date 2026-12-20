@@ -323,6 +323,14 @@
       84% { transform: scale(0.85); opacity: 0.75; }
       92% { transform: scale(1.75); opacity: 0; }
     }
+    @keyframes buffaloTail {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(16deg); }
+    }
+    @keyframes buffaloHead {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(6deg); }
+    }
     @keyframes mascotBob {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-7px); }
@@ -354,6 +362,8 @@
     .anim-splash-1 { animation: frogSplash1 11s ease-out infinite; transform-origin: center; transform-box: fill-box; }
     .anim-splash-2 { animation: frogSplash2 11s ease-out infinite; transform-origin: center; transform-box: fill-box; }
     .anim-splash-3 { animation: frogSplash3 11s ease-out infinite; transform-origin: center; transform-box: fill-box; }
+    .anim-buffalo-tail { animation: buffaloTail 2.8s ease-in-out infinite; transform-origin: top right; transform-box: fill-box; }
+    .anim-buffalo-head { animation: buffaloHead 5.2s ease-in-out infinite; transform-origin: left center; transform-box: fill-box; }
     .anim-mascot  { animation: mascotBob 3.6s ease-in-out infinite; }
     .mascot-eye   { animation: mascotBlink 4.8s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
 
@@ -437,6 +447,20 @@
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* === PATCH: แสดงรูปเต็มในหน้าต่างข่าวประชาสัมพันธ์ / แจ้งเตือนภาษี === */
+    #newsModalImg {
+      width: auto !important;
+      max-width: 100% !important;
+      height: auto !important;
+      max-height: 65vh !important;
+      object-fit: contain !important;
+      object-position: center !important;
+      display: block !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      cursor: zoom-in;
+    }
   </style>
 </head>
 <body class="flex flex-col min-h-screen relative selection:bg-pink-100 selection:text-sky-900">
@@ -879,6 +903,32 @@
           </div>
 
           <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <!-- จุดใส่แบนเนอร์ระบบ "น้องใบบัวช่วยเตรียมเอกสาร" ใต้ข่าวประชาสัมพันธ์ (ปรับขนาดอัตโนมัติ + ตั้งลิงก์ไปเว็บอื่นได้) -->
+        <div id="prBannerSection" class="pt-2">
+          <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-4 sm:p-5 shadow-md shadow-sky-100/60 border border-white">
+            <a
+              id="prBannerLink"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block w-full rounded-2xl overflow-hidden bg-gradient-to-r from-sky-50/70 via-white to-emerald-50/70 border border-sky-100/80 flex items-center justify-center transition hover:shadow-md"
+            >
+              <img
+                id="prBannerImg"
+                src=""
+                alt="แบนเนอร์ระบบน้องใบบัวช่วยเตรียมเอกสาร"
+                class="hidden w-full h-auto max-h-[240px] sm:max-h-[280px] md:max-h-[320px] object-contain mx-auto transition duration-300"
+              />
+              <div id="prBannerPlaceholder" class="py-10 px-4 text-center space-y-1.5">
+                <div class="text-sm font-semibold text-sky-800">พื้นที่แบนเนอร์ระบบ &ldquo;น้องใบบัวช่วยเตรียมเอกสาร&rdquo;</div>
+                <p class="text-xs text-slate-500 font-body">
+                  ผู้ดูแลระบบสามารถเพิ่มรูปแบนเนอร์และตั้งค่าลิงก์ปลายทางได้ที่ <strong>ผู้ดูแลระบบ &gt; ตั้งค่าลิงก์, Drive &amp; ระบบ</strong>
+                </p>
+              </div>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -2368,6 +2418,68 @@
         <line x1="42" y1="0" x2="42" y2="6" stroke="#8e6849" stroke-width="2" stroke-linecap="round" />
       </g>
 
+      <!-- กองฟางและควายไทยบนเนินทุ่งนา -->
+      <g transform="translate(436, 134)" opacity="0.96">
+        <!-- เงาใต้กองฟาง -->
+        <ellipse cx="32" cy="59" rx="34" ry="5.5" fill="#5da676" opacity="0.55" />
+        <!-- เสากลางกองฟาง -->
+        <line x1="32" y1="2" x2="32" y2="16" stroke="#7c5a43" stroke-width="3" stroke-linecap="round" />
+        <!-- ตัวกองฟาง -->
+        <path d="M4 58 C6 42, 16 20, 32 10 C48 20, 58 42, 60 58 Z" fill="#e5b84b" />
+        <path d="M8 58 C12 43, 20 24, 32 14 C40 24, 46 42, 48 58 Z" fill="#f1ca65" opacity="0.82" />
+        <!-- ลวดลายเส้นฟาง -->
+        <g stroke="#b8892a" stroke-width="1.2" stroke-linecap="round" opacity="0.72">
+          <path d="M16 55 L24 31" />
+          <path d="M24 56 L30 23" />
+          <path d="M33 56 L35 20" />
+          <path d="M42 55 L39 29" />
+          <path d="M50 55 L44 37" />
+        </g>
+        <!-- ฟางกระจายรอบฐาน -->
+        <g stroke="#d4a23d" stroke-width="1.6" stroke-linecap="round">
+          <line x1="2" y1="59" x2="10" y2="57" />
+          <line x1="54" y1="58" x2="64" y2="60" />
+          <line x1="18" y1="60" x2="26" y2="59" />
+        </g>
+      </g>
+
+      <!-- ควายไทยเล็มหญ้าข้างกองฟาง -->
+      <g transform="translate(508, 152)" opacity="0.96">
+        <!-- เงาใต้ตัวควาย -->
+        <ellipse cx="32" cy="40" rx="28" ry="4.5" fill="#5da676" opacity="0.52" />
+        <!-- ขาหลัง -->
+        <rect x="10" y="24" width="5.5" height="16" rx="2.2" fill="#475569" />
+        <rect x="19" y="25" width="5" height="15" rx="2.2" fill="#334155" />
+        <!-- ขาหน้า -->
+        <rect x="37" y="24" width="5.5" height="16" rx="2.2" fill="#475569" />
+        <rect x="45" y="25" width="5" height="15" rx="2.2" fill="#334155" />
+        <!-- หางควาย (เคลื่อนไหวเบาๆ) -->
+        <g class="anim-buffalo-tail">
+          <path d="M8 14 Q2 21 4 30" stroke="#334155" stroke-width="2.2" fill="none" stroke-linecap="round" />
+          <ellipse cx="4.5" cy="31" rx="2.2" ry="3.2" fill="#1e293b" />
+        </g>
+        <!-- ลำตัวควาย -->
+        <ellipse cx="29" cy="18" rx="23" ry="12" fill="#475569" />
+        <ellipse cx="31" cy="16" rx="18" ry="8.5" fill="#5b6a7f" opacity="0.6" />
+        <!-- ส่วนหัวและเขาโค้ง (ขยับก้มเงยเล็กน้อย) -->
+        <g class="anim-buffalo-head" transform="translate(46, 13)">
+          <!-- เขาโค้งแบบควายไทย -->
+          <path d="M4 -2 C2 -10, 12 -13, 17 -8" stroke="#1e293b" stroke-width="2.6" fill="none" stroke-linecap="round" />
+          <path d="M8 -1 C10 -8, 19 -10, 22 -5" stroke="#334155" stroke-width="2.2" fill="none" stroke-linecap="round" />
+          <!-- คอและใบหน้า -->
+          <ellipse cx="8" cy="4" rx="9" ry="7" transform="rotate(14 8 4)" fill="#475569" />
+          <!-- จมูก -->
+          <ellipse cx="15" cy="7" rx="4.2" ry="3.2" fill="#334155" />
+          <circle cx="14.5" cy="6.6" r="0.7" fill="#0f172a" />
+          <circle cx="16.5" cy="7.2" r="0.7" fill="#0f172a" />
+          <!-- หู -->
+          <ellipse cx="3" cy="2" rx="4" ry="2" transform="rotate(-24 3 2)" fill="#334155" />
+          <!-- ตา -->
+          <circle cx="9.5" cy="2.2" r="1.2" fill="#0f172a" />
+          <circle cx="9.9" cy="1.9" r="0.4" fill="#ffffff" />
+        </g>
+      </g>
+
       <path d="M0 214 Q360 202 720 214 T1440 210 L1440 360 L0 360 Z" fill="url(#pondWater)" />
 
       <!-- ฝูงปลาน้อยแหวกว่ายในสระน้ำอย่างเป็นธรรมชาติ -->
@@ -2588,13 +2700,16 @@
   <!-- ================= MODAL: อ่านข่าวประชาสัมพันธ์ฉบับเต็ม ================= -->
   <div id="newsModal" onclick="closeNewsModal(event)"
     class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="relative max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl max-h-[88vh] flex flex-col" onclick="event.stopPropagation()">
+    <div class="relative max-w-3xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
       <button onclick="closeNewsModal()" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-slate-900/60 hover:bg-slate-900 text-white flex items-center justify-center text-xl cursor-pointer">&times;</button>
-      <img id="newsModalImg" src="" alt="" class="w-full h-56 sm:h-72 object-cover bg-sky-50 shrink-0" />
+      <div class="bg-sky-50/70 shrink-0 flex items-center justify-center p-2 sm:p-3 overflow-y-auto max-h-[65vh]">
+        <img id="newsModalImg" src="" alt="" onclick="openNewsImageLightbox()" class="w-auto max-w-full h-auto max-h-[62vh] object-contain rounded-xl cursor-zoom-in" />
+      </div>
       <div class="p-6 overflow-y-auto">
         <div class="flex flex-wrap items-center gap-2 mb-2">
           <span id="newsModalCategory" class="inline-block px-3 py-1 rounded-full bg-pink-50 text-pink-600 text-xs font-semibold"></span>
           <span id="newsModalDate" class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium"></span>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-600 text-[11px] font-medium">คลิกที่รูปเพื่อขยายเต็มจอ</span>
         </div>
         <h3 id="newsModalTitle" class="text-xl font-semibold text-slate-800 leading-snug"></h3>
         <div id="newsModalContent" class="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed whitespace-pre-line font-body"></div>
@@ -3197,6 +3312,42 @@
               <div class="pt-3 border-t border-sky-200/70 space-y-3">
                 <h5 class="text-xs sm:text-sm font-semibold text-sky-900">แก้ไขลิงก์เมนู "บริการอิเล็กทรอนิกส์"</h5>
                 <div id="cfgEServicesLinksList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              </div>
+
+              <div class="pt-3 border-t border-sky-200/70 space-y-3">
+                <h5 class="text-xs sm:text-sm font-semibold text-emerald-800">ตั้งค่าแบนเนอร์ใต้ข่าวประชาสัมพันธ์ ("น้องใบบัวช่วยเตรียมเอกสาร" • ย่อขนาดอัตโนมัติไม่เกิน 1200×400 px)</h5>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">อัปโหลดรูปแบนเนอร์จากเครื่อง</label>
+                    <input
+                      id="cfgPrBannerFile"
+                      type="file"
+                      accept="image/*"
+                      onchange="handlePrBannerUpload(this)"
+                      class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-medium file:bg-emerald-100 file:text-emerald-700 hover:file:bg-emerald-200 cursor-pointer"
+                    />
+                    <div id="cfgPrBannerStatus" class="text-[11px] text-emerald-600 mt-1"></div>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">หรือวางลิงก์รูปภาพ / Google Drive URL</label>
+                    <input
+                      id="cfgPrBannerImgUrl"
+                      type="text"
+                      placeholder="https://... หรือลิงก์แชร์ Google Drive"
+                      onblur="normalizeDriveInput(this)"
+                      class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-emerald-400"
+                    />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-xs font-medium text-slate-700 mb-1">ลิงก์ปลายทางเมื่อคลิกแบนเนอร์ (ไปเว็บไซต์อื่น)</label>
+                    <input
+                      id="cfgPrBannerLinkUrl"
+                      type="url"
+                      placeholder="เช่น https://jessadard-afk.github.io/... (เว้นว่างไว้หากต้องการให้คลิกแล้วขยายดูภาพเต็ม)"
+                      class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-sky-400"
+                    />
+                  </div>
+                </div>
               </div>
 
               <div class="flex justify-end">
@@ -3996,6 +4147,8 @@
       googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=สำนักงานสรรพากรพื้นที่สาขาบัวใหญ่+จังหวัดนครราชสีมา",
       feedbackUrl: "",
       staffPortalUrl: "",
+      prBannerImageUrl: "",
+      prBannerLinkUrl: "",
       taxFormUrls: {},
       eServiceUrls: {},
       driveScriptUrl: "",
@@ -5609,6 +5762,87 @@
       document.getElementById("newsModal").classList.add("hidden");
     };
 
+    window.openNewsImageLightbox = () => {
+      const img = document.getElementById("newsModalImg");
+      if (!img || !img.src) return;
+      const title = document.getElementById("newsModalTitle")?.textContent || "";
+      const dateText = document.getElementById("newsModalDate")?.textContent || "";
+      openLightbox([img.src], 0, title, "", dateText);
+    };
+
+    function renderPrBannerFromSettings(bannerImgUrl, bannerLinkUrl) {
+      const imgEl = document.getElementById("prBannerImg");
+      const linkEl = document.getElementById("prBannerLink");
+      const placeholderEl = document.getElementById("prBannerPlaceholder");
+      if (!imgEl || !linkEl) return;
+
+      const finalImg = convertGoogleDriveUrl((bannerImgUrl || "").trim());
+      const rawLink = sanitizeUrl((bannerLinkUrl || "").trim(), "", false);
+
+      if (finalImg) {
+        imgEl.src = finalImg;
+        imgEl.classList.remove("hidden");
+        if (placeholderEl) placeholderEl.classList.add("hidden");
+
+        if (rawLink) {
+          linkEl.href = rawLink;
+          linkEl.target = "_blank";
+          linkEl.rel = "noopener noreferrer";
+          linkEl.onclick = null;
+          linkEl.style.cursor = "pointer";
+        } else {
+          linkEl.href = "#";
+          linkEl.removeAttribute("target");
+          linkEl.style.cursor = "zoom-in";
+          linkEl.onclick = (e) => {
+            e.preventDefault();
+            openLightbox([finalImg], 0, "น้องใบบัวช่วยเตรียมเอกสาร", "", "");
+          };
+        }
+      } else {
+        imgEl.src = "";
+        imgEl.classList.add("hidden");
+        if (placeholderEl) placeholderEl.classList.remove("hidden");
+        linkEl.href = "#";
+        linkEl.onclick = (e) => e.preventDefault();
+      }
+    }
+
+    window.handlePrBannerUpload = (inputEl) => {
+      const file = inputEl?.files?.[0];
+      if (!file) return;
+      const statusEl = document.getElementById("cfgPrBannerStatus");
+      if (statusEl) statusEl.textContent = "กำลังปรับขนาดรูปแบนเนอร์อัตโนมัติ...";
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1200;
+          const maxH = 400;
+          let w = img.width;
+          let h = img.height;
+          const ratio = Math.min(maxW / w, maxH / h, 1);
+          w = Math.round(w * ratio);
+          h = Math.round(h * ratio);
+
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+          const urlInput = document.getElementById("cfgPrBannerImgUrl");
+          if (urlInput) urlInput.value = dataUrl;
+          renderPrBannerFromSettings(dataUrl, document.getElementById("cfgPrBannerLinkUrl")?.value || "");
+          if (statusEl) statusEl.textContent = `ปรับขนาดสำเร็จ (${w}×${h} px) กรุณากด "บันทึกลิงก์ปุ่มทั้งหมด"`;
+        };
+        img.src = String(reader.result);
+      };
+      reader.readAsDataURL(file);
+      inputEl.value = "";
+    };
+
     function renderNews() {
       const grid = document.getElementById("newsGrid");
       if (!grid) return;
@@ -6541,6 +6775,7 @@
         staffPortalBtn.href = staffUrl || "#";
       }
 
+      renderPrBannerFromSettings(s.prBannerImageUrl || "", s.prBannerLinkUrl || "");
       renderTaxForms();
       renderEServices();
     }
@@ -7392,6 +7627,10 @@
       if (feedbackInp) feedbackInp.value = s.feedbackUrl || "";
       const staffPortalInp = document.getElementById("cfgLinkStaffPortal");
       if (staffPortalInp) staffPortalInp.value = s.staffPortalUrl || "";
+      const prBannerImgInp = document.getElementById("cfgPrBannerImgUrl");
+      if (prBannerImgInp) prBannerImgInp.value = s.prBannerImageUrl || "";
+      const prBannerLinkInp = document.getElementById("cfgPrBannerLinkUrl");
+      if (prBannerLinkInp) prBannerLinkInp.value = s.prBannerLinkUrl || "";
 
       const taxFormsWrap = document.getElementById("cfgTaxFormsLinksList");
       if (taxFormsWrap) {
@@ -7482,11 +7721,13 @@
         googleMapsUrl: sanitizeUrl(document.getElementById("cfgLinkMaps").value.trim(), DEFAULT_SETTINGS.googleMapsUrl, false),
         feedbackUrl: sanitizeUrl((document.getElementById("cfgLinkFeedback")?.value || "").trim(), "", false),
         staffPortalUrl: sanitizeUrl((document.getElementById("cfgLinkStaffPortal")?.value || "").trim(), "", false),
+        prBannerImageUrl: convertGoogleDriveUrl((document.getElementById("cfgPrBannerImgUrl")?.value || "").trim()),
+        prBannerLinkUrl: sanitizeUrl((document.getElementById("cfgPrBannerLinkUrl")?.value || "").trim(), "", false),
         taxFormUrls: nextTaxFormUrls,
         eServiceUrls: nextEServiceUrls,
         lastSyncedAt: Date.now()
       };
-      await persistSettings(updated, "บันทึกลิงก์ของปุ่มต่างๆ เรียบร้อยแล้ว");
+      await persistSettings(updated, "บันทึกลิงก์ของปุ่มและแบนเนอร์เรียบร้อยแล้ว");
     };
 
     window.saveWidgetSettings = async (e) => {
