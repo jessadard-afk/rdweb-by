@@ -373,6 +373,10 @@
       0%, 100% { transform: rotate(0deg); }
       50% { transform: rotate(6deg); }
     }
+    @keyframes bambooSway {
+      0%, 100% { transform: rotate(-2.2deg); }
+      50% { transform: rotate(2.6deg); }
+    }
     @keyframes mascotBob {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-7px); }
@@ -406,6 +410,9 @@
     .anim-splash-3 { animation: frogSplash3 11s ease-out infinite; transform-origin: center; transform-box: fill-box; }
     .anim-buffalo-tail { animation: buffaloTail 2.8s ease-in-out infinite; transform-origin: top right; transform-box: fill-box; }
     .anim-buffalo-head { animation: buffaloHead 5.2s ease-in-out infinite; transform-origin: left center; transform-box: fill-box; }
+    .anim-bamboo-1 { animation: bambooSway 6.6s ease-in-out infinite; transform-origin: bottom center; transform-box: fill-box; }
+    .anim-bamboo-2 { animation: bambooSway 7.8s ease-in-out infinite 1.1s; transform-origin: bottom center; transform-box: fill-box; }
+    .anim-bamboo-3 { animation: bambooSway 7.1s ease-in-out infinite 0.5s; transform-origin: bottom center; transform-box: fill-box; }
     .anim-mascot  { animation: mascotBob 3.6s ease-in-out infinite; }
     .mascot-eye   { animation: mascotBlink 4.8s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
 
@@ -970,7 +977,7 @@
               href="#"
               target="_blank"
               rel="noopener noreferrer"
-              class="block w-full rounded-2xl overflow-hidden bg-gradient-to-r from-sky-50/70 via-white to-emerald-50/70 border border-sky-100/80 flex items-center justify-center transition hover:shadow-md"
+              class="w-full rounded-2xl overflow-hidden bg-gradient-to-r from-sky-50/70 via-white to-emerald-50/70 border border-sky-100/80 flex items-center justify-center transition hover:shadow-md"
             >
               <img
                 id="prBannerImg"
@@ -2452,6 +2459,109 @@
         </g>
       </g>
 
+      <!-- กอไผ่ลู่ลมใกล้กระท่อม (แยก <g> ตำแหน่งออกจาก <g> แอนิเมชันเพื่อไม่ให้ CSS เขียนทับพิกัด) -->
+      <!-- กอไผ่ฝั่งซ้ายชิดกระท่อม -->
+      <g transform="translate(822, 92) scale(0.94)" opacity="0.94">
+        <g class="anim-bamboo-1">
+          <ellipse cx="28" cy="106" rx="28" ry="5" fill="#4f9968" opacity="0.45" />
+          <g fill="none" stroke-linecap="round">
+            <path d="M18 106 Q12 64 2 18" stroke="#3c8357" stroke-width="3.6" />
+            <path d="M26 106 Q24 58 21 8" stroke="#4d9a6a" stroke-width="4" />
+            <path d="M33 106 Q36 62 43 16" stroke="#3b8256" stroke-width="3.4" />
+            <path d="M40 106 Q46 70 57 32" stroke="#5bb07a" stroke-width="3" />
+            <g stroke="#d9f99d" stroke-width="1.3" opacity="0.85">
+              <line x1="12" y1="80" x2="17" y2="79" />
+              <line x1="8" y1="54" x2="13" y2="53" />
+              <line x1="22" y1="78" x2="28" y2="78" />
+              <line x1="21" y1="50" x2="27" y2="50" />
+              <line x1="20" y1="28" x2="25" y2="28" />
+              <line x1="33" y1="76" x2="38" y2="77" />
+              <line x1="37" y1="50" x2="42" y2="51" />
+              <line x1="43" y1="74" x2="48" y2="76" />
+            </g>
+          </g>
+          <g fill="#2e7d4f">
+            <path d="M4 22 Q-12 20 -20 30 Q-8 28 4 22 Z" />
+            <path d="M7 28 Q-8 31 -14 42 Q-2 36 7 28 Z" />
+            <path d="M21 12 Q6 6 -4 14 Q9 14 21 12 Z" />
+            <path d="M22 14 Q36 6 46 14 Q34 16 22 14 Z" />
+            <path d="M42 22 Q56 17 66 26 Q53 26 42 22 Z" />
+          </g>
+          <g fill="#4ca870">
+            <path d="M12 42 Q-4 40 -12 50 Q0 47 12 42 Z" />
+            <path d="M23 26 Q8 26 0 36 Q12 34 23 26 Z" />
+            <path d="M24 30 Q39 26 48 36 Q36 35 24 30 Z" />
+            <path d="M40 38 Q54 36 62 46 Q50 44 40 38 Z" />
+            <path d="M54 38 Q68 35 76 44 Q64 43 54 38 Z" />
+          </g>
+          <g fill="#74c892" opacity="0.9">
+            <path d="M20 18 Q10 18 3 26 Q13 24 20 18 Z" />
+            <path d="M26 20 Q36 16 44 24 Q34 24 26 20 Z" />
+            <path d="M36 46 Q48 46 54 55 Q44 52 36 46 Z" />
+          </g>
+        </g>
+      </g>
+
+      <!-- กอไผ่พุ่มรองด้านหลังชิดหลังคากระท่อม -->
+      <g transform="translate(866, 108) scale(0.78)" opacity="0.88">
+        <g class="anim-bamboo-3">
+          <g fill="none" stroke-linecap="round">
+            <path d="M18 106 Q13 66 4 22" stroke="#5bb07a" stroke-width="3.2" />
+            <path d="M27 106 Q26 60 22 10" stroke="#4d9a6a" stroke-width="3.8" />
+            <path d="M36 106 Q40 62 48 16" stroke="#3c8357" stroke-width="3.4" />
+            <g stroke="#d9f99d" stroke-width="1.2" opacity="0.8">
+              <line x1="23" y1="74" x2="29" y2="74" />
+              <line x1="22" y1="48" x2="28" y2="48" />
+              <line x1="37" y1="72" x2="42" y2="73" />
+            </g>
+          </g>
+          <g fill="#2e7d4f">
+            <path d="M4 26 Q-10 24 -18 34 Q-6 32 4 26 Z" />
+            <path d="M22 14 Q8 8 -2 16 Q10 16 22 14 Z" />
+            <path d="M47 20 Q62 15 71 24 Q58 24 47 20 Z" />
+          </g>
+          <g fill="#4ca870">
+            <path d="M24 28 Q10 28 2 38 Q14 35 24 28 Z" />
+            <path d="M26 28 Q40 24 49 34 Q36 33 26 28 Z" />
+            <path d="M44 38 Q58 36 66 46 Q54 44 44 38 Z" />
+          </g>
+        </g>
+      </g>
+
+      <!-- กอไผ่ฝั่งขวาชิดกระท่อม -->
+      <g transform="translate(944, 100) scale(0.88)" opacity="0.93">
+        <g class="anim-bamboo-2">
+          <ellipse cx="28" cy="104" rx="26" ry="4.5" fill="#4f9968" opacity="0.45" />
+          <g fill="none" stroke-linecap="round">
+            <path d="M16 104 Q10 66 2 24" stroke="#3c8357" stroke-width="3.5" />
+            <path d="M25 104 Q24 60 22 10" stroke="#4d9a6a" stroke-width="3.8" />
+            <path d="M34 104 Q38 64 46 20" stroke="#3b8256" stroke-width="3.3" />
+            <g stroke="#d9f99d" stroke-width="1.2" opacity="0.82">
+              <line x1="10" y1="76" x2="15" y2="75" />
+              <line x1="21" y1="74" x2="27" y2="74" />
+              <line x1="21" y1="46" x2="26" y2="46" />
+              <line x1="35" y1="72" x2="40" y2="73" />
+              <line x1="39" y1="46" x2="44" y2="47" />
+            </g>
+          </g>
+          <g fill="#2e7d4f">
+            <path d="M4 28 Q-10 26 -18 35 Q-7 33 4 28 Z" />
+            <path d="M22 14 Q8 8 -2 16 Q10 16 22 14 Z" />
+            <path d="M23 16 Q37 9 46 17 Q34 18 23 16 Z" />
+            <path d="M45 26 Q59 22 68 31 Q55 30 45 26 Z" />
+          </g>
+          <g fill="#4ca870">
+            <path d="M24 30 Q10 30 2 40 Q14 37 24 30 Z" />
+            <path d="M26 32 Q40 29 48 39 Q36 37 26 32 Z" />
+            <path d="M41 42 Q55 41 62 50 Q50 48 41 42 Z" />
+          </g>
+          <g fill="#74c892" opacity="0.88">
+            <path d="M20 22 Q11 22 5 30 Q14 28 20 22 Z" />
+            <path d="M28 24 Q38 20 45 28 Q35 28 28 24 Z" />
+          </g>
+        </g>
+      </g>
+
       <g transform="translate(876, 132)" opacity="0.92">
         <ellipse cx="42" cy="60" rx="40" ry="6" fill="#5da676" opacity="0.5" />
         <rect x="14" y="34" width="3.8" height="26" rx="1" fill="#7c5a43" />
@@ -3606,6 +3716,9 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
       getFirestore,
+      initializeFirestore,
+      persistentLocalCache,
+      persistentMultipleTabManager,
       doc,
       setDoc,
       getDoc,
@@ -4348,6 +4461,10 @@
       hasFirestoreActivities: false,
       hasFirestoreNews: false,
       hasFirestoreGovLinks: false,
+      loadingActivities: true,
+      loadingNews: true,
+      snapshotNeedsAuthRetry: false,
+      cloudFallbackTimer: null,
       activities: [...DEFAULT_ACTIVITIES],
       news: [...DEFAULT_NEWS],
       govLinks: [...DEFAULT_GOV_LINKS],
@@ -4380,6 +4497,85 @@
         try {
           if (typeof unsub === "function") unsub();
         } catch (_) {}
+      }
+    }
+
+    function finishInitialLoadingFallback() {
+      let changed = false;
+      if (state.loadingActivities) {
+        state.loadingActivities = false;
+        changed = true;
+      }
+      if (state.loadingNews) {
+        state.loadingNews = false;
+        changed = true;
+      }
+      if (changed) {
+        renderHighlights();
+        renderGallery();
+        renderNews();
+      }
+    }
+
+    async function initFirebase() {
+      try {
+        const hasPublicConfig =
+          PUBLIC_FIREBASE_CONFIG &&
+          typeof PUBLIC_FIREBASE_CONFIG.apiKey === "string" &&
+          PUBLIC_FIREBASE_CONFIG.apiKey.trim().length > 0 &&
+          typeof PUBLIC_FIREBASE_CONFIG.projectId === "string" &&
+          PUBLIC_FIREBASE_CONFIG.projectId.trim().length > 0;
+
+        state.appId = PUBLIC_APP_ID;
+
+        if (!hasPublicConfig) {
+          updateCloudStatusUI(false);
+          finishInitialLoadingFallback();
+          return;
+        }
+
+        const app = initializeApp(PUBLIC_FIREBASE_CONFIG);
+        state.auth = getAuth(app);
+
+        // ข้อ 3: เปิดใช้งานแคชอย่างเป็นทางการของ Firebase (IndexedDB) พร้อม fallback อัตโนมัติ
+        try {
+          state.db = initializeFirestore(app, {
+            localCache: persistentLocalCache({
+              tabManager: persistentMultipleTabManager()
+            })
+          });
+        } catch (cacheErr) {
+          console.warn("Persistent cache fallback to memory:", cacheErr?.message || cacheErr);
+          state.db = getFirestore(app);
+        }
+
+        // ข้อ 2: ตั้งเวลาสำรอง 4 วินาที กรณีเครือข่ายช้าหรือออฟไลน์ จะแสดงข้อมูลเริ่มต้นไม่ค้างโหลด
+        clearTimeout(state.cloudFallbackTimer);
+        state.cloudFallbackTimer = setTimeout(finishInitialLoadingFallback, 4000);
+
+        // ข้อ 1: เริ่มเชื่อมต่อและดึงข้อมูล Firestore ทันทีโดยไม่รอ signInAnonymously()
+        state.firebaseReady = true;
+        updateCloudStatusUI(true);
+        subscribeCollections();
+
+        // รัน Anonymous Auth แบบขนานในพื้นหลัง (และดึงข้อมูลซ้ำอัตโนมัติหาก Rules ต้องใช้สิทธิ์ล็อกอิน)
+        signInAnonymously(state.auth)
+          .then((cred) => {
+            state.currentUser = cred.user;
+            if (state.snapshotNeedsAuthRetry) {
+              state.snapshotNeedsAuthRetry = false;
+              subscribeCollections();
+            }
+          })
+          .catch((authErr) => {
+            console.warn("Anonymous auth skipped:", authErr?.code || authErr?.message);
+            state.currentUser = null;
+          });
+      } catch (err) {
+        console.warn("Firebase init fallback:", err?.message || err);
+        state.firebaseReady = false;
+        updateCloudStatusUI(false, "เชื่อมต่อฐานข้อมูลออนไลน์ไม่สำเร็จ");
+        finishInitialLoadingFallback();
       }
     }
 
@@ -4507,44 +4703,6 @@
       }
     }
 
-    async function initFirebase() {
-      try {
-        const hasPublicConfig =
-          PUBLIC_FIREBASE_CONFIG &&
-          typeof PUBLIC_FIREBASE_CONFIG.apiKey === "string" &&
-          PUBLIC_FIREBASE_CONFIG.apiKey.trim().length > 0 &&
-          typeof PUBLIC_FIREBASE_CONFIG.projectId === "string" &&
-          PUBLIC_FIREBASE_CONFIG.projectId.trim().length > 0;
-
-        state.appId = PUBLIC_APP_ID;
-
-        if (!hasPublicConfig) {
-          updateCloudStatusUI(false);
-          return;
-        }
-
-        const app = initializeApp(PUBLIC_FIREBASE_CONFIG);
-        state.auth = getAuth(app);
-        state.db = getFirestore(app);
-
-        try {
-          const cred = await signInAnonymously(state.auth);
-          state.currentUser = cred.user;
-        } catch (authErr) {
-          console.warn("Anonymous auth skipped:", authErr?.code || authErr?.message);
-          state.currentUser = null;
-        }
-
-        state.firebaseReady = true;
-        updateCloudStatusUI(true);
-        subscribeCollections();
-      } catch (err) {
-        console.warn("Firebase init fallback:", err?.message || err);
-        state.firebaseReady = false;
-        updateCloudStatusUI(false, "เชื่อมต่อฐานข้อมูลออนไลน์ไม่สำเร็จ");
-      }
-    }
-
     function parseByModDoc(snap, fallbackVal) {
       if (!snap || !snap.exists()) return fallbackVal;
       const raw = snap.data() || {};
@@ -4590,7 +4748,12 @@
             updateCloudStatusUI(true);
           }
         }
-      }, (err) => console.warn("Settings snapshot:", err?.code || err?.message)));
+      }, (err) => {
+        console.warn("Settings snapshot:", err?.code || err?.message);
+        if (err?.code === "permission-denied") {
+          state.snapshotNeedsAuthRetry = true;
+        }
+      }));
 
       const actDocRef = doc(state.db, "artifacts", state.appId, "public", "data", "by_mod_data", "rdbuayai_activities");
       state.unsubscribers.push(onSnapshot(actDocRef, (snap) => {
@@ -4603,6 +4766,7 @@
           return (b.createdAt || 0) - (a.createdAt || 0);
         });
 
+        state.loadingActivities = false;
         if (docs.length > 0 || state.settings.activitiesInitialized) {
           state.hasFirestoreActivities = true;
           state.activities = docs;
@@ -4614,7 +4778,16 @@
         renderGallery();
         if (state.studioActivityId) renderActivityStudio(false);
         if (state.isAdmin) renderAdminActivities(state.activities);
-      }, (err) => console.warn("Activities snapshot:", err?.code || err?.message)));
+      }, (err) => {
+        console.warn("Activities snapshot:", err?.code || err?.message);
+        if (err?.code === "permission-denied") {
+          state.snapshotNeedsAuthRetry = true;
+        } else {
+          state.loadingActivities = false;
+          renderHighlights();
+          renderGallery();
+        }
+      }));
 
       const newsDocRef = doc(state.db, "artifacts", state.appId, "public", "data", "by_mod_data", "rdbuayai_news");
       state.unsubscribers.push(onSnapshot(newsDocRef, (snap) => {
@@ -4627,6 +4800,7 @@
           return (b.createdAt || 0) - (a.createdAt || 0);
         });
 
+        state.loadingNews = false;
         if (docs.length > 0 || state.settings.newsInitialized) {
           state.hasFirestoreNews = true;
           state.news = docs;
@@ -4636,7 +4810,15 @@
 
         renderNews();
         if (state.isAdmin) renderAdminNews(state.news);
-      }, (err) => console.warn("News snapshot:", err?.code || err?.message)));
+      }, (err) => {
+        console.warn("News snapshot:", err?.code || err?.message);
+        if (err?.code === "permission-denied") {
+          state.snapshotNeedsAuthRetry = true;
+        } else {
+          state.loadingNews = false;
+          renderNews();
+        }
+      }));
 
       const govDocRef = doc(state.db, "artifacts", state.appId, "public", "data", "by_mod_data", "rdbuayai_govlinks");
       state.unsubscribers.push(onSnapshot(govDocRef, (snap) => {
@@ -4650,7 +4832,12 @@
         }
         renderGovLinks();
         if (state.isAdmin) renderAdminGovLinks(state.govLinks);
-      }, (err) => console.warn("GovLinks snapshot:", err?.code || err?.message)));
+      }, (err) => {
+        console.warn("GovLinks snapshot:", err?.code || err?.message);
+        if (err?.code === "permission-denied") {
+          state.snapshotNeedsAuthRetry = true;
+        }
+      }));
 
       const complaintsDocRef = doc(state.db, "artifacts", state.appId, "public", "data", "by_mod_data", "rdbuayai_complaints");
       state.unsubscribers.push(onSnapshot(complaintsDocRef, (snap) => {
@@ -4660,7 +4847,12 @@
         state.complaints = list;
         updateComplaintBadges();
         if (state.isAdmin) renderAdminComplaints(state.complaints);
-      }, (err) => console.warn("Complaints snapshot:", err?.code || err?.message)));
+      }, (err) => {
+        console.warn("Complaints snapshot:", err?.code || err?.message);
+        if (err?.code === "permission-denied") {
+          state.snapshotNeedsAuthRetry = true;
+        }
+      }));
 
       const statsRef = doc(state.db, "artifacts", state.appId, "public", "data", "by_mod_data", "rdbuayai_stats");
       state.unsubscribers.push(onSnapshot(statsRef, (snap) => {
@@ -4685,7 +4877,12 @@
           renderIvatAutoformClicks();
           renderGLaborProClicks();
         }
-      }, (err) => console.warn("Stats snapshot:", err?.code || err?.message)));
+      }, (err) => {
+        console.warn("Stats snapshot:", err?.code || err?.message);
+        if (err?.code === "permission-denied") {
+          state.snapshotNeedsAuthRetry = true;
+        }
+      }));
     }
 
     function renderTrackingSystemClicks() {
@@ -4895,6 +5092,7 @@
         box.classList.add("opacity-0");
       }, 3200);
     }
+    window.showToast = showToast;
 
     function askConfirm(message) {
       return new Promise((resolve) => {
@@ -5386,6 +5584,7 @@
         `;
       }).join("");
     }
+    window.renderGovLinks = renderGovLinks;
 
     window.openAdminGovTab = () => {
       openAdminModal();
@@ -5572,6 +5771,23 @@
       const captionEl = document.getElementById("highlightCaptionBox");
       if (!imgEl || !titleEl) return;
 
+      // ข้อ 2: แสดงสถานะกำลังโหลดระหว่างรอข้อมูลล่าสุดจากฐานข้อมูล แทนการโชว์ภาพตัวอย่างก่อน
+      if (state.loadingActivities) {
+        imgEl.style.visibility = "hidden";
+        imgEl.style.opacity = "0";
+        imgEl.parentElement?.classList.add("animate-pulse");
+        titleEl.textContent = "กำลังโหลดภาพกิจกรรมล่าสุด...";
+        if (descEl) descEl.textContent = "กำลังซิงก์ข้อมูลล่าสุดจากสำนักงานสรรพากรพื้นที่สาขาบัวใหญ่";
+        if (dateEl) dateEl.textContent = "กำลังอัปเดต";
+        if (counterEl) counterEl.textContent = "...";
+        if (photoCountEl) photoCountEl.textContent = "กำลังโหลด...";
+        if (captionEl) captionEl.style.opacity = "1";
+        return;
+      }
+
+      imgEl.style.visibility = "visible";
+      imgEl.parentElement?.classList.remove("animate-pulse");
+
       if (!list.length) {
         imgEl.src = FALLBACK_IMG;
         titleEl.textContent = "ยังไม่มีภาพกิจกรรมเด่น";
@@ -5617,7 +5833,7 @@
     function restartHighlightAutoplay() {
       clearInterval(state.highlightTimer);
       state.highlightTimer = setInterval(() => {
-        if (state.highlightPaused) return;
+        if (state.highlightPaused || state.loadingActivities) return;
         const list = getHighlightedActivities();
         if (list.length <= 1) return;
         state.highlightIndex = (state.highlightIndex + 1) % list.length;
@@ -5634,6 +5850,7 @@
     };
 
     window.prevHighlight = () => {
+      if (state.loadingActivities) return;
       const list = getHighlightedActivities();
       if (!list.length) return;
       state.highlightIndex = (state.highlightIndex - 1 + list.length) % list.length;
@@ -5642,6 +5859,7 @@
     };
 
     window.nextHighlight = () => {
+      if (state.loadingActivities) return;
       const list = getHighlightedActivities();
       if (!list.length) return;
       state.highlightIndex = (state.highlightIndex + 1) % list.length;
@@ -5650,6 +5868,7 @@
     };
 
     window.openStudioFromHighlight = () => {
+      if (state.loadingActivities) return;
       const list = getHighlightedActivities();
       if (!list.length) return;
       const item = list[state.highlightIndex % list.length];
@@ -5869,11 +6088,22 @@
       const file = inputEl?.files?.[0];
       if (!file) return;
       const statusEl = document.getElementById("cfgPrBannerStatus");
+      if (file.type && !file.type.startsWith("image/")) {
+        if (statusEl) statusEl.textContent = "กรุณาเลือกไฟล์รูปภาพ (JPG, PNG, WebP) เท่านั้น";
+        inputEl.value = "";
+        return;
+      }
       if (statusEl) statusEl.textContent = "กำลังปรับขนาดรูปแบนเนอร์อัตโนมัติ...";
 
       const reader = new FileReader();
+      reader.onerror = () => {
+        if (statusEl) statusEl.textContent = "ไม่สามารถอ่านไฟล์รูปภาพได้ กรุณาลองเลือกไฟล์ใหม่";
+      };
       reader.onload = () => {
         const img = new Image();
+        img.onerror = () => {
+          if (statusEl) statusEl.textContent = "ไฟล์รูปภาพเสียหายหรือไม่รองรับ กรุณาเลือกไฟล์อื่น";
+        };
         img.onload = () => {
           const maxW = 1200;
           const maxH = 400;
@@ -5886,7 +6116,12 @@
           const canvas = document.createElement("canvas");
           canvas.width = w;
           canvas.height = h;
-          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          const ctx = canvas.getContext("2d");
+          if (!ctx) {
+            if (statusEl) statusEl.textContent = "เบราว์เซอร์ไม่รองรับการปรับขนาดรูปภาพ";
+            return;
+          }
+          ctx.drawImage(img, 0, 0, w, h);
 
           const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
           const urlInput = document.getElementById("cfgPrBannerImgUrl");
@@ -5903,6 +6138,20 @@
     function renderNews() {
       const grid = document.getElementById("newsGrid");
       if (!grid) return;
+      if (state.loadingNews) {
+        grid.innerHTML = Array.from({ length: 3 }).map(() => `
+          <div class="bg-white/90 rounded-3xl overflow-hidden shadow-md shadow-sky-100/60 border border-white animate-pulse">
+            <div class="aspect-[16/10] bg-sky-100/70"></div>
+            <div class="p-5 space-y-3">
+              <div class="h-3 w-24 rounded-full bg-slate-200"></div>
+              <div class="h-4 w-5/6 rounded-full bg-slate-200"></div>
+              <div class="h-3 w-full rounded-full bg-slate-100"></div>
+              <div class="h-3 w-2/3 rounded-full bg-slate-100"></div>
+            </div>
+          </div>
+        `).join("");
+        return;
+      }
       if (!state.news || state.news.length === 0) {
         grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 bg-white/80 rounded-3xl border border-sky-100">ยังไม่มีข่าวประชาสัมพันธ์ในขณะนี้</div>`;
         return;
@@ -5950,6 +6199,19 @@
     function renderGallery() {
       const grid = document.getElementById("galleryGrid");
       if (!grid) return;
+      if (state.loadingActivities) {
+        grid.innerHTML = Array.from({ length: 3 }).map(() => `
+          <div class="bg-white/90 rounded-3xl overflow-hidden shadow-md shadow-sky-100/60 border border-white animate-pulse">
+            <div class="aspect-[16/10] bg-sky-100/70"></div>
+            <div class="p-4 space-y-2.5">
+              <div class="h-3 w-24 rounded-full bg-pink-100"></div>
+              <div class="h-4 w-4/5 rounded-full bg-slate-200"></div>
+              <div class="h-3 w-2/3 rounded-full bg-slate-100"></div>
+            </div>
+          </div>
+        `).join("");
+        return;
+      }
       if (!state.activities || state.activities.length === 0) {
         grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 bg-white/80 rounded-3xl border border-sky-100">ยังไม่มีภาพกิจกรรมในขณะนี้</div>`;
         return;
@@ -7870,7 +8132,12 @@
     }
 
     window.copyAppsScriptCode = () => {
-      const code = document.getElementById("appsScriptSnippet").textContent;
+      const snippetEl = document.getElementById("appsScriptSnippet");
+      if (!snippetEl || !snippetEl.textContent) {
+        showToast("ไม่พบโค้ด Google Apps Script ในหน้านี้");
+        return;
+      }
+      const code = snippetEl.textContent;
       const ta = document.createElement("textarea");
       ta.value = code;
       document.body.appendChild(ta);
@@ -7918,14 +8185,23 @@
       restartHighlightAutoplay();
     }
 
-    window.addEventListener("load", () => {
+    let appStarted = false;
+    function startApp() {
+      if (appStarted) return;
+      appStarted = true;
       updateThaiClock();
       setInterval(updateThaiClock, 1000);
       initInteractiveWidgetResizers();
       renderAll();
       initFirebase();
       checkDirectRouteFromUrl();
-    });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", startApp);
+    } else {
+      startApp();
+    }
   </script>
 </body>
 </html>
