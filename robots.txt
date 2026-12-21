@@ -1,0 +1,5 @@
+# robots.txt สำหรับเว็บไซต์สำนักงานสรรพากรพื้นที่สาขาบัวใหญ่ (RDBUAYAI)
+User-agent: *
+Allow: /
+
+Sitemap: https://jessadard-afk.github.io/rdweb-by/sitemap.xml
